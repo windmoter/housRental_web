@@ -62,7 +62,7 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
         <link rel="shortcut icon" href="<?php echo $hostUrl ?>/housRental/img/appLogo2.png">
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-        <link rel="stylesheet" href="/housRental/css/modern.css?v=20261220">
+        <link rel="stylesheet" href="/housRental/css/modern.css?v=20261220b">
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/_assets/js/index.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.mobile-1.4.5.min.js"></script>      
