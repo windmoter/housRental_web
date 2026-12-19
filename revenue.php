@@ -15,9 +15,9 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 	320만원/2000만원 = 약 0.16 *100 = 16%
 	
 	- 그래서 금리가 저렴하고, 부동산 가치가 올라가는 시기에는 대출금을 이용한 투자를 많이 하게 되는 것입니다.
-	수익률이 차이가 많이나기 때문이죠.
-	- 그렇지만, 대출금 비율이 너무 많을경우, 공실기간이 길어진다거나 할 경우,  위기가 닥칠수도 있습니다. 
-	장단점이 있으니, 잘 생각하셔서 안전투자하는것이 좋겠지요. ^^
+	수익률 차이가 많이 나기 때문이죠.
+	- 그렇지만, 대출금 비율이 너무 많을 경우, 공실 기간이 길어진다거나 할 경우 위기가 닥칠 수도 있습니다. 
+	장단점이 있으니, 잘 생각하셔서 안전하게 투자하시는 것이 좋겠지요. ^^
 	**/
 ?>    
 
@@ -44,7 +44,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 		$("#unitCost").val(his2); $("#unitCostView").text( numberToKorean(his2));//부대비용
 		$("#guaranteeCost").val( his3); $("#guaranteeCostView").text( numberToKorean(his3));//보증금
 		$("#geldCost").val(his4); $("#geldCostView").text( numberToKorean(his4));// 월세
-		$("#loanCost").val(his5); $("#loanCostView").text( numberToKorean(his5));//금용대출
+		$("#loanCost").val(his5); $("#loanCostView").text( numberToKorean(his5));//금융대출
 		$("#interestCost").val( his6); $("#interestCostView").text( numberToKorean(his6));//대출이자
 		$("#resultCot").html( his7);  //결과 
 	}
@@ -54,7 +54,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 		$("#unitCost").val(""); //부대비용
 		$("#guaranteeCost").val(""); //보증금
 		$("#geldCost").val(""); // 월세
-		$("#loanCost").val(""); //금용대출
+		$("#loanCost").val(""); //금융대출
 		$("#interestCost").val(""); //대출이자
 		$("#resultCot").html(""); //결과
 
@@ -63,7 +63,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
  		$("#unitCostView").text(""); //부대비용
 		$("#guaranteeCostView").text(""); //보증금
 		$("#geldCostView").text(""); // 월세
-		$("#loanCostView").text(""); //금용대출
+		$("#loanCostView").text(""); //금융대출
 		$("#interestCostView").text(""); //대출이자 
 	}
 	
@@ -132,7 +132,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
  		  $("#his2").val($("#unitCost").val()); //부대비용
   		$("#his3").val($("#guaranteeCost").val()); //보증금
   		$("#his4").val($("#geldCost").val()); // 월세
-      $("#his5").val(  		$("#loanCost").val()); //금용대출
+      $("#his5").val(  		$("#loanCost").val()); //금융대출
       $("#his6").val(  		$("#interestCost").val()); //대출이자
       $("#his7").val(  		$("#resultCot").html()); //결과
       sethistoryPut( 1 );
@@ -210,7 +210,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 						</td>
 					</tr>					
 					<tr>
-						<th>금용대출</th>
+						<th>금융대출</th>
 						<td colspan="2">
 							<div class="box-group join right">
 								<div class="box">
@@ -244,9 +244,9 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 		<div class="guide-text" style="font-size:13px;">
         	<span>※</span>
             <span>	- 금리가 저렴하고, 부동산 가치가 올라가는 시기에는 대출금을 이용한 투자를 많이 하게 되는 것입니다.<BR>
-	수익률이 차이가 많이나기 때문이죠.<BR>
-	- 그렇지만, 대출금 비율이 너무 많을경우, 공실기간이 길어진다거나 할 경우,  위기가 닥칠수도 있습니다. <BR>
-	-장단점이 있으니, 잘 생각하셔서 안전투자하는것이 좋겠지요.</span>
+	수익률 차이가 많이 나기 때문이죠.<BR>
+	- 그렇지만, 대출금 비율이 너무 많을 경우, 공실 기간이 길어진다거나 할 경우 위기가 닥칠 수도 있습니다. <BR>
+	-장단점이 있으니, 잘 생각하셔서 안전하게 투자하시는 것이 좋겠지요.</span>
 		</div>  <BR>
  
     <!-- <a href="#" title="닫기" class="pop-close"><i class="sp-ico ico-close"><em class="hide">x</em></i></a> -->

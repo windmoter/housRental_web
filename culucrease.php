@@ -11,8 +11,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
  
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/reset.css"> 
-        <h3    >임대상한률 계산 
-       </h3>  
+        <h3>임대료 상한 계산</h3>  
  
  
  
@@ -699,7 +698,7 @@ $(document.body).ready(function(){
 			<span>[인상률 적용]을 선택하지 않으면 인상률(증액)없이 임대보증금 또는 월 임대료가 계산됩니다.</span>
     	</div>
  
-	<?
+	<?php
 	//include($mainRoot  ."/stock/include/AD_320_50_list40.php"); 	
 	?>
     <div id="koreaBankReferances" class="width-auto" style="padding: 25px;">

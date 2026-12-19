@@ -148,306 +148,297 @@ function calculateFee() {
 	
 </script>
 <style>
-:root {
-    --main-color: #007bff;
-    --secondary-color: #f8f9fa;
-    --lessor-color: #28a745;
-    --lessee-color: #ffc107;
-}
-
-body {
-    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
-    background-color: var(--secondary-color);
-    margin: 0;
-    padding: 10px;
-    min-height: 100vh;
-}
-
+/* 임대보증금 보증 수수료 계산기 - 모바일 리뉴얼 스타일 */
 .calculator-container {
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #FFFFFF;
+    padding: 18px 16px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(30, 58, 138, .06);
     width: 100%;
-    max-width: 500px;
-    margin: 0 auto;
+    max-width: 520px;
+    margin: 10px auto 16px;
     box-sizing: border-box;
+    color: #0F172A;
 }
 
-h1 {
-    color: var(--main-color);
+.calculator-container h1 {
+    color: #1E3A8A;
     text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.8rem;
+    margin: 0 0 8px;
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.02em;
 }
 
-.note {
-    color: #6c757d;
+.calculator-container .note {
+    color: #64748B;
     text-align: center;
-    font-size: 0.7rem;
-    margin-bottom: 30px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+    word-break: keep-all;
 }
 
-/* 입력 그룹 스타일 */
-.input-group {
-    margin-bottom: 20px;
-}
+/* 입력 그룹 */
+.calculator-container .input-group { margin-bottom: 18px; }
 
-.input-group label {
+.calculator-container .input-group label {
     display: block;
     margin-bottom: 8px;
-    font-weight: bold;
-    color: #333;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
 }
 
-.input-group input {
+.calculator-container .input-group input {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ced4da;
-    border-radius: 8px;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
     box-sizing: border-box;
-    font-size: 1rem;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0F172A;
     max-width: 100%;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.input-group input:focus {
-    border-color: var(--main-color);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+.calculator-container .input-group input:focus {
+    border-color: #2563EB;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .18);
     outline: none;
 }
 
-.rate-unit {
+.calculator-container .input-group input[readonly] {
+    background: #EEF2F7;
+    color: #64748B;
+}
+
+.calculator-container .rate-unit {
     display: block;
-    margin-top: 5px;
-    font-size: 0.85rem;
-    color: #888;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #64748B;
+    font-weight: 600;
 }
 
-/* 버튼 스타일 */
-button {
-    width: 100%;
-    padding: 15px;
-    background-color: var(--main-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: bold;
+/* 계산 버튼 (jQuery Mobile .ui-btn 덮어쓰기 포함) */
+.calculator-container button,
+.calculator-container button.ui-btn {
+    display: block !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    background: #2563EB !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 14px !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.01em;
+    line-height: 1.2 !important;
+    text-shadow: none !important;
     cursor: pointer;
-    transition: background-color 0.3s;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, .28) !important;
+    -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-    background-color: #0056b3;
+.calculator-container button:active,
+.calculator-container button.ui-btn:active {
+    background: #1D4ED8 !important;
+    transform: translateY(1px);
 }
 
 /* 결과 표시 영역 */
-.results-container {
-    margin-top: 30px;
+.calculator-container .results-container {
+    margin-top: 26px;
     padding-top: 20px;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid #E2E8F0;
 }
 
-.results-container h2 {
+.calculator-container .results-container h2 {
     text-align: center;
-    color: #495057;
-    margin-bottom: 20px;
-    font-size: 1.5rem;
+    color: #1E3A8A;
+    margin: 0 0 16px;
+    font-size: 1.15rem;
+    font-weight: 800;
 }
 
-.result-box {
-    background-color: var(--secondary-color);
-    padding: 15px;
-    border-radius: 8px;
+.calculator-container .result-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 14px 12px;
+    border-radius: 14px;
     text-align: center;
     margin-bottom: 10px;
 }
 
-.result-box p {
-    margin: 0 0 5px 0;
-    font-size: 0.9rem;
-    color: #555;
+.calculator-container .result-box p {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #64748B;
 }
 
-.fee-value {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: #333;
+.calculator-container .fee-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #1E3A8A;
+    letter-spacing: -.02em;
 }
 
-.result-box.total {
-    background-color: #e3f2fd; /* Light Blue */
-    border: 1px solid var(--main-color);
-    margin-bottom: 20px;
+.calculator-container .result-box.total {
+    background: #EFF4FF;
+    border: 2px solid #2563EB;
+    margin-bottom: 14px;
+    padding: 18px 12px;
+    box-shadow: 0 6px 20px rgba(30, 58, 138, .12);
 }
 
-.result-box.lessor {
-    background-color: #d4edda; /* Light Green */
+.calculator-container .result-box.total .fee-value { font-size: 1.8rem; }
+
+.calculator-container .result-box.lessor {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
 }
 
-.result-box.lessee {
-    background-color: #fff3cd; /* Light Yellow */
+.calculator-container .result-box.lessee {
+    background: #FFFBEB;
+    border-color: #FDE68A;
 }
 
-.result-box.lessor .fee-value {
-    color: var(--lessor-color);
-}
+.calculator-container .result-box.lessor .fee-value { color: #047857; }
+.calculator-container .result-box.lessee .fee-value { color: #B45309; }
 
-.result-box.lessee .fee-value {
-    color: var(--lessee-color);
-}
-
-/* 안내 섹션 스타일 */
-.guidance-section {
-    margin-top: 30px;
+/* 안내 섹션 */
+.calculator-container .guidance-section {
+    margin-top: 26px;
     padding-top: 20px;
-    border-top: 2px solid #e9ecef;
+    border-top: 2px solid #E2E8F0;
 }
 
-.guidance-section h2 {
-    color: var(--main-color);
+.calculator-container .guidance-section h2 {
+    color: #1E3A8A;
     text-align: center;
-    margin-bottom: 25px;
-    font-size: 1.4rem;
+    margin: 0 0 18px;
+    font-size: 1.15rem;
+    font-weight: 800;
 }
 
-.guidance-box {
-    background-color: #f8f9fa;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border-left: 4px solid;
+.calculator-container .guidance-box {
+    background: #F8FAFC;
+    padding: 16px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border-left: 4px solid #2563EB;
+    text-align: left;
 }
 
-.guidance-box.mandatory {
-    border-left-color: #28a745;
-    background-color: #d4edda;
+.calculator-container .guidance-box.mandatory {
+    border-left-color: #059669;
+    background: #F0FDF9;
+    border-color: #A7F3D0;
+    border-left-color: #059669;
 }
 
-.guidance-box.exemption {
-    border-left-color: #ffc107;
-    background-color: #fff3cd;
+.calculator-container .guidance-box.exemption {
+    border-left-color: #D97706;
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    border-left-color: #D97706;
 }
 
-.guidance-box h3 {
-    margin: 0 0 15px 0;
-    font-size: 1.1rem;
-    color: #333;
+.calculator-container .guidance-box h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0F172A;
+    border: none;
+    padding: 0;
 }
 
-.guidance-box p {
+.calculator-container .guidance-box p {
+    margin: 6px 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #334155;
+}
+
+.calculator-container .guidance-box ol {
     margin: 8px 0;
-    line-height: 1.5;
-    color: #555;
-}
-
-.guidance-box ol {
-    margin: 10px 0;
     padding-left: 20px;
 }
 
-.guidance-box li {
+.calculator-container .guidance-box li {
     margin: 8px 0;
-    line-height: 1.5;
-    color: #555;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #334155;
 }
 
-.guidance-box .note {
-    font-size: 0.85rem;
-    color: #6c757d;
-    font-style: italic;
-    margin-top: 10px;
-    padding: 8px;
-    background-color: rgba(255, 255, 255, 0.7);
-    border-radius: 5px;
+.calculator-container .guidance-box .note {
+    font-size: 12px;
+    color: #64748B;
+    font-style: normal;
+    text-align: left;
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    background-color: rgba(255, 255, 255, .8);
+    border-radius: 8px;
 }
 
-/* 결과 박스를 가로로 배열하는 Flexbox */
-.result-row {
+/* 결과 박스 가로 배치 */
+.calculator-container .result-row {
     display: flex;
-    gap: 15px;
+    gap: 10px;
 }
 
-.result-row .result-box {
-    flex: 1; /* 동일 너비 */
+.calculator-container .result-row .result-box {
+    flex: 1;
     margin-bottom: 0;
 }
 
-/* --- 반응형 디자인: 모바일 최적화 --- */
-@media (max-width: 768px) {
-    body {
-        padding: 5px;
-    }
-
+/* 모바일 최적화 */
+@media (max-width: 600px) {
     .calculator-container {
-        padding: 15px;
-        margin: 5px;
-        border-radius: 8px;
+        padding: 16px 12px 14px;
+        margin: 6px auto 14px;
+        border-radius: 14px;
     }
 
-    h1 {
-        font-size: 1.4rem;
-        margin-bottom: 15px;
+    .calculator-container h1 {
+        font-size: 1.2rem;
     }
 
-    .input-group {
-        margin-bottom: 15px;
+    .calculator-container .input-group { margin-bottom: 15px; }
+
+    .calculator-container .input-group input {
+        font-size: 16px;
     }
 
-    .input-group input {
-        padding: 10px;
-        font-size: 16px; /* iOS 줌 방지 */
-    }
-
-    .result-row {
-        flex-direction: column; /* 작은 화면에서 세로로 쌓기 */
+    .calculator-container .result-row {
+        flex-direction: column;
         gap: 10px;
     }
 
-    .fee-value {
-        font-size: 1.3rem;
-    }
-
-    button {
-        padding: 12px;
-        font-size: 1rem;
-    }
+    .calculator-container .fee-value { font-size: 1.35rem; }
+    .calculator-container .result-box.total .fee-value { font-size: 1.55rem; }
+    .calculator-container .guidance-box { padding: 14px 12px; }
 }
-
-@media (max-width: 480px) {
-    .calculator-container {
-        padding: 10px;
-        margin: 2px;
-    }
-
-    h1 {
-        font-size: 1.2rem;
-    }
-
-    .input-group input {
-        padding: 8px;
-    }
-
-    .fee-value {
-        font-size: 1.2rem;
-    }
-
-    .guidance-section h2 {
-        font-size: 1.2rem;
-    }
-
-    .guidance-box {
-        padding: 15px;
-    }
-
-    .guidance-box h3 {
-        font-size: 1rem;
-    }
-} 
-				</style>
+</style>
     <div class="calculator-container">
         <h1>임대보증금 보증 수수료 계산기 🛡️</h1>
-        <p class="note">* 실제 보증료율은 위 요소들을 종합하여 연 $0.099%$에서 최고 0.876% (개인 임대사업자 기준, HUG 상품별 상이) 등 넓은 범위 내에서 결정.</p>
+        <p class="note">* 실제 보증료율은 위 요소들을 종합하여 연 0.099%에서 최고 0.876% (개인 임대사업자 기준, HUG 상품별 상이) 등 넓은 범위 내에서 결정.</p>
 
         <div class="input-group">
             <label for="deposit">임대보증금 (원)</label>

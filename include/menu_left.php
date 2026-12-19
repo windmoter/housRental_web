@@ -38,7 +38,7 @@
                           </a></li>                            		
                           <li data-filtertext="backbone requirejs navigation router">
                           <a href="/housRental/culucrease.php" data-ajax="false">
-                           임대상한계산기
+                           임대료 상한 계산기
                           </a></li>    
                           <li data-filtertext="backbone requirejs navigation router">
                           <a href="/housRental/insurance_fee.php" data-ajax="false" >

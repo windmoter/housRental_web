@@ -1,18 +1,49 @@
- 
-
-<!-- content--> 
-<META HTTP-EQUIV="refresh" CONTENT="2; url=main.php">   
-<title>임대사업자</title>
- 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<META HTTP-EQUIV="refresh" CONTENT="2; url=main.php">
+<title>주택임대사업자</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1E3A8A 0%, #2563EB 100%);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+  }
+  .splash {
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .splash img {
+    max-width: 100%;
+    max-height: 62vh;
+    border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .28);
+    background: #FFFFFF;
+  }
+  .splash .loading {
+    margin: 20px 0 0;
+    color: rgba(255, 255, 255, .9);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+</style>
 </head>
-
-<body style="margin: 0; height:100vh; display:flex; align-items:center; justify-content:center;">
-<div align="center" >
-<img src="/housRental/img/intro2.png" alt="stock" width="100%" id="bg"  > 
-</div > 
-     
-     
- 
- 
+<body>
+  <div class="splash">
+    <img src="/housRental/img/intro2.png" alt="주택임대사업자" id="bg">
+    <p class="loading">주택임대사업자로 이동 중…</p>
+  </div>
 </body>
 </html>

@@ -51,11 +51,10 @@ include("/hosting/windmoter/html/housRental/include/header.php");
     .font18 { font-size: 1.2rem !important; }
 </style>
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
-        <h3    >임대사업자란? 
-       </h3>  
+        <h3>임대사업자란?</h3>  
      <div class="box-group mg-t38">
                     <div class="box">
-                    <?
+                    <?php
 	include($mainRoot  ."/stock/include/AD_320_100.php");  	
 	?>   
                         <div class="inr">  
@@ -69,14 +68,14 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                                  <p class="mg-t38 bold font18 color-blue"><i class="circle sky mg-r10"></i>민간임대주택의 종류</p> 
                                  <ul class="list-normal type2 mg-t10 font14">
                                     <li>
-                                        	임대주택은 <em class="color-orange2 bold">취득유형에 따라</em> 민간건설임대주택, 민간매입임대주택으로 구분되며, 임대 의무기간에 따라 공공지원 ? 장기일반 <br>?  단기민간임대주택으로 구분됩니다.
+                                        	임대주택은 <em class="color-orange2 bold">취득유형에 따라</em> 민간건설임대주택, 민간매입임대주택으로 구분되며, 임대 의무기간에 따라 공공지원 · 장기일반 · 단기민간임대주택으로 구분됩니다.
                                     </li>
                                 </ul>
                                 </div>								
                                 <p class="mg-t38 align-center bold">&lt;민간임대주택의 구분&gt;</p>
                                 <div class="table-group page-table hover-clear mg-t10 mg-l15 mg-r15">
                                     <table>
-                                        <caption>임대사업자 및 임대주택의 종류 안내 표 ? 사업자, 임대주택의 종류로 구성</caption>
+                                        <caption>임대사업자 및 임대주택의 종류 안내 표 · 사업자, 임대주택의 종류로 구성</caption>
                                         <colgroup>
                                         	<col width="20%">
                                             <col width="40%">

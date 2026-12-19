@@ -31,18 +31,18 @@ if(!empty($fcm_id)){
       <tbody>
     
     <tr style="height : 25px;  "> 
-      <td   ><?echo substr( $row[0], 0, 10)?> </td>
-    <td   >  <?echo $row[8]?>% 인상 시  <?echo $row[6]?>원</td>
-    <td ><input type="button"  onclick="fn_historyPut( '<?echo $row[2]?>' ,'<?echo $row[3]?>'  ,'<?echo $row[4]?>'  ,'<?echo $row[5]?>'  
-    ,'<?echo $row[6]?>'  ,'<?echo $row[7]?>'  ,'<?echo $row[8]?>'   ,'<?echo $row[9]?>'  ,'<?echo $row[10]?>'  
-    ,'<?echo $row[11]?>'  ,'<?echo $row[12]?>'  ,'<?echo $row[13]?>'   ,'<?echo $row[14]?>'  )"   value="적용" > &nbsp;&nbsp;&nbsp; 
-    <input type="button"  onclick="sethistoryDel('<?echo $row[1]?>' ,'<?echo $cul_type?>' )"  value="삭제"  ></td> 
+      <td   ><?php echo substr( $row[0], 0, 10)?> </td>
+    <td   >  <?php echo $row[8]?>% 인상 시  <?php echo $row[6]?>원</td>
+    <td ><input type="button"  onclick="fn_historyPut( '<?php echo $row[2]?>' ,'<?php echo $row[3]?>'  ,'<?php echo $row[4]?>'  ,'<?php echo $row[5]?>'  
+    ,'<?php echo $row[6]?>'  ,'<?php echo $row[7]?>'  ,'<?php echo $row[8]?>'   ,'<?php echo $row[9]?>'  ,'<?php echo $row[10]?>'  
+    ,'<?php echo $row[11]?>'  ,'<?php echo $row[12]?>'  ,'<?php echo $row[13]?>'   ,'<?php echo $row[14]?>'  )"   value="적용" > &nbsp;&nbsp;&nbsp; 
+    <input type="button"  onclick="sethistoryDel('<?php echo $row[1]?>' ,'<?php echo $cul_type?>' )"  value="삭제"  ></td> 
     </tr>
     
     	</tbody>
      </table>	 
     </li>
-    <?
+    <?php
     	}else{
     ?>
 	<li >
@@ -51,12 +51,12 @@ if(!empty($fcm_id)){
       <tbody>
     
     <tr style="height : 25px;  "> 
-      <td   ><?echo substr( $row[0], 0, 10)?>  </td>
-    <td   ><?echo $row[8]?> </td>
-    <td ><input type="button"  onclick="fn_historyPut( '<?echo $row[2]?>' ,'<?echo $row[3]?>'  ,'<?echo $row[4]?>'  ,'<?echo $row[5]?>'  
-    ,'<?echo $row[6]?>'  ,'<?echo $row[7]?>'  ,'<?echo $row[8]?>'   ,'<?echo $row[9]?>'  ,'<?echo $row[10]?>'  
-    ,'<?echo $row[11]?>'  ,'<?echo $row[12]?>'  ,'<?echo $row[13]?>'   ,'<?echo $row[14]?>'  )"   value="적용" > &nbsp;&nbsp;&nbsp; 
-    <input type="button"  onclick="sethistoryDel('<?echo $row[1]?>' ,'<?echo $cul_type?>' )"  value="삭제"  ></td> 
+      <td   ><?php echo substr( $row[0], 0, 10)?>  </td>
+    <td   ><?php echo $row[8]?> </td>
+    <td ><input type="button"  onclick="fn_historyPut( '<?php echo $row[2]?>' ,'<?php echo $row[3]?>'  ,'<?php echo $row[4]?>'  ,'<?php echo $row[5]?>'  
+    ,'<?php echo $row[6]?>'  ,'<?php echo $row[7]?>'  ,'<?php echo $row[8]?>'   ,'<?php echo $row[9]?>'  ,'<?php echo $row[10]?>'  
+    ,'<?php echo $row[11]?>'  ,'<?php echo $row[12]?>'  ,'<?php echo $row[13]?>'   ,'<?php echo $row[14]?>'  )"   value="적용" > &nbsp;&nbsp;&nbsp; 
+    <input type="button"  onclick="sethistoryDel('<?php echo $row[1]?>' ,'<?php echo $cul_type?>' )"  value="삭제"  ></td> 
     </tr>
     
     	</tbody>

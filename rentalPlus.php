@@ -317,7 +317,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                             </ul> -->
                         </div>
                         
-       <?
+       <?php
 	//include($mainRoot  ."/stock/include/AD_320_50_list20.php");  	
 	?>                           
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>종합부동산세</p>
@@ -413,13 +413,13 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                             <span>임대소득세 부과로 피부양자가 지역가입자로 전환된 경우의 건보료 부담액(다만, 등록시에는 임대수입이 연 1,000만원 이하인 경우 피부양자 자격유지)</span>
                         </div>
                         <div class="guide-text mg-t10 mg-l15">
-                        <p class="mg-t18 bold font14 color-black"><i class="circle sky mg-r10"></i>본내용은 참고 사항이며, 자세한 사항은 지자체 세무부서나 관할 세무서로 문의 하시기 바랍니다.</p>
+                        <p class="mg-t18 bold font14 color-black"><i class="circle sky mg-r10"></i>본 내용은 참고 사항이며, 자세한 사항은 지자체 세무부서나 관할 세무서로 문의 하시기 바랍니다.</p>
                     	</div>
                     </div>
                     
                     <div class="tab-box">
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>주택임대사업자 자금지원</p>
-                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>임대사업자로 등록하고자 하는 자는 주택도시기금에서 주택의 건설?매입자금을 지원받을 수 있습니다.</p>
+                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>임대사업자로 등록하고자 하는 자는 주택도시기금에서 주택의 건설·매입자금을 지원받을 수 있습니다.</p>
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>임대사업자 대상 건설·매입 자금 지원</p>
                         <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>대출대상</p>
                         <div>
@@ -427,7 +427,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                                 <li>
                                     <div class="guide-text">
                                         <span style="width:145px">- <em class="font14 bold color-orange">민간임대주택건설자금</em> :</span>
-                                        <span>민간임대주택에 관한 특별법에서 정한 기업형 또는 일반형 임대사업자로서 임대를 목적으로 주택건설사업계획 승인 또는 건 축허가를 받아 주택을 건설하는 주택건설사업 등록업자 등</span>
+                                        <span>민간임대주택에 관한 특별법에서 정한 기업형 또는 일반형 임대사업자로서 임대를 목적으로 주택건설사업계획 승인 또는 건축허가를 받아 주택을 건설하는 주택건설사업 등록업자 등</span>
                                     </div>
                                 </li>
                                 <li>
@@ -781,7 +781,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>업무취급은행</p>
                         <div class="bankBox">
                             <ul>
-                               <li><a href="https://www.wooribank.com/" target="_blank" class="dis-ib valign-middle"><img src="/resources/images/jb_07.gif" alt="우리은행"></a>
+                               <li><a href="https://www.wooribank.com/" target="_blank" class="dis-ib valign-middle"><img src="https://www.renthome.go.kr/resources/images/jb_07.gif" alt="우리은행"></a>
                                    <span class="dis-ib valign-middle">1599-0800</span>
                                </li>
                             </ul>
@@ -854,7 +854,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                                 </tbody>
                             </table>    
                         </div>
-                        <p class="mg-t18 bold font14 color-black"><i class="circle sky mg-r10"></i>본내용은 참고 사항이며, 자세한 사항은 주택도시기금 운용기관, 또는 업무 취급은행으로 문의하시기 바랍니다.</p>
+                        <p class="mg-t18 bold font14 color-black"><i class="circle sky mg-r10"></i>본 내용은 참고 사항이며, 자세한 사항은 주택도시기금 운용기관, 또는 업무 취급은행으로 문의하시기 바랍니다.</p>
                     </div>
                 </div>
 

@@ -45,57 +45,6 @@ function getAndroidData(data){
 <!-- content -->
     <div class="ui-content jqm-content dashboard-container">
         
-        <style>
-            .dashboard-container {
-                padding: 60px 10px 10px 10px !important;
-                background-color: #f5f7fa;
-            }
-            .ad-banner {
-                margin-bottom: 20px;
-                text-align: center;
-            }
-            .card-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-                gap: 15px;
-                margin-bottom: 20px;
-            }
-            .dashboard-card {
-                background: white;
-                border-radius: 10px;
-                padding: 15px;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-                border: 1px solid #ddd;
-            }
-            .dashboard-card h3 {
-                margin-top: 0;
-                margin-bottom: 15px;
-                font-size: 1.1rem;
-                color: #333;
-                border-bottom: 2px solid #2C75B5;
-                padding-bottom: 10px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-            .card-links p {
-                margin: 8px 0;
-            }
-            .card-links a {
-                text-decoration: none;
-                color: #555;
-                font-weight: 500;
-                display: block;
-                padding: 8px;
-                background-color: #f9f9f9;
-                border-radius: 5px;
-            }
-            .card-links a:hover {
-                background-color: #e0e0e0;
-                color: #000;
-            }
-        </style>
-
         <div class="ad-banner">
              <?php include($mainRoot  ."/stock/include/AD_320_50.php");?>            
         </div>
@@ -109,11 +58,11 @@ function getAndroidData(data){
                 </h3>
                 <div data-role="popup" id="popupCloseRight2" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 임대 계산기</p>
+                    <p><strong>※ 임대 계산기</strong><br>임대 수익률, 임대료 상한, 임대보증금 보증 수수료를 계산해 보세요.</p>
                 </div>
                 <div class="card-links">
                     <p><a href="/housRental/revenue.php" data-ajax="false">💰 임대 수익률</a></p>
-                    <p><a href="/housRental/culucrease.php" data-ajax="false">📈 임대상한계산기</a></p>
+                    <p><a href="/housRental/culucrease.php" data-ajax="false">📈 임대료 상한 계산기</a></p>
                     <p><a href="/housRental/insurance_fee.php" data-ajax="false">🛡️ 임대보증금 보증 수수료 계산기</a></p>
                 </div>
             </div>
@@ -126,7 +75,7 @@ function getAndroidData(data){
                 </h3>
                 <div data-role="popup" id="popupCloseRight3" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 임대사업자란?</strong></p>
+                    <p><strong>※ 임대사업자란?</strong><br>주택임대사업자 등록 자격·절차·혜택·의무사항을 안내합니다.</p>
                 </div>
                 <div class="card-links">
                     <p><a href="/housRental/rentalWhy.php" data-ajax="false">❓ 임대사업자란?</a></p>
@@ -150,7 +99,7 @@ function getAndroidData(data){
                 </h3>
                  <div data-role="popup" id="popupCloseRight2_dup" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 알림 설정 안내</strong><br>알림이를 설정 해 주세요.</p>
+                    <p><strong>※ 알림 설정 안내</strong><br>알리미 앱에서 알림을 설정해 주세요.</p>
                 </div>
                 <div class="card-links">
                     <p><a href="#" data-ajax="false">🔔 임대 수익률 알림</a></p>

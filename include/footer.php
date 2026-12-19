@@ -1,9 +1,7 @@
 <!--이용약관 및 개인정보를 수집하는 사이트라면 개인정보취급방침에 -->
-<BR><BR><BR><BR>
 <div data-role="footer" data-position="fixed" data-tap-toggle="false" class="jqm-footer ui-footer ui-bar-inherit ui-footer-fixed slideup" role="contentinfo">
-		<p><a target="_top"  href="https://cronya.pe.kr/stock/privacy.php">이용약관</a> | <a  target="_top"  href="/stock/privacy.php">개인정보취급방침</a> <span  >< magic Ten Ten ></span></p> 
+		<p><a target="_top" href="https://cronya.pe.kr/stock/privacy.php">이용약관</a> <span class="foot-sep">|</span> <a target="_top" href="https://cronya.pe.kr/stock/privacy.php">개인정보취급방침</a> <span class="foot-brand">&lt; magic Ten Ten &gt;</span></p>
 	</div>
-	<BR><BR><BR><BR>
 <style>
         @media only screen and (min-width: 310px) and (max-width:2800px) {
            #adBottom {
@@ -37,7 +35,7 @@
 <!-- 광고 스크립트 설정 영역 --> 
 
  <!--  네이버 웹로그 -->
-<script type="text/javascript" src="http://wcs.naver.net/wcslog.js"></script> <script type="text/javascript"> if(!wcs_add) var wcs_add = {}; wcs_add["wa"] = "3ceb9f489b2a84"; wcs_do(); </script>
+<script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script> <script type="text/javascript"> if(!wcs_add) var wcs_add = {}; wcs_add["wa"] = "3ceb9f489b2a84"; wcs_do(); </script>
       
 <script> 
 // left 메뉴 view 

@@ -57,8 +57,7 @@ var _keyNm="<?php echo $_KEY_NM?>";
     .font18 { font-size: 1.2rem !important; }
 </style>
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
-        <h3    >임대사업자등록 절차 안내
-       </h3>    
+        <h3>임대사업자등록 절차 안내</h3>    
  
       <div class="box">
     

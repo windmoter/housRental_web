@@ -43,24 +43,26 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
 <head>
        
          <meta http-equiv="content-type" content="text/html; charset=UTF-8" /> 
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="naver-site-verification" content="5b2aef2d1ca41fd28a5b624046cbb2d2cf4b8c03"/>
-        <title> 임대사업자</title>
+        <title>주택임대사업자</title>
         
-        <meta name="description" content="임대사업자">
+        <meta name="description" content="주택임대사업자 계산기와 등록 안내">
         <meta name="robots" content="index,follow">
         <meta property="og:type" content="website">
-		<meta property="og:title" content="임대사업자">
-		<meta property="og:description" content="임대사업자, 주택임대사업자, 일반임대사업자  ">
-		<meta property="og:image" content="<? echo $hostUrl ?>/housRental/img/appLogo2.png>
-		<meta property="og:url" content="<? echo $hostUrl ?>/">
-        <link rel="canonical" href="<? echo $hostUrl ?>/housRental/index.html">
+		<meta property="og:title" content="주택임대사업자">
+		<meta property="og:description" content="주택임대사업자, 주택임대사업자 계산기, 일반임대사업자">
+		<meta property="og:image" content="<?php echo $hostUrl ?>/housRental/img/appLogo2.png">
+		<meta property="og:url" content="<?php echo $hostUrl ?>/housRental/main.php">
+        <link rel="canonical" href="<?php echo $hostUrl ?>/housRental/main.php">
         
         
 		<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
         <link rel="stylesheet" href="https://demos.jquerymobile.com/1.4.5/_assets/css/jqm-demos.css">
-        <link rel="shortcut icon" href="<? echo $hostUrl ?>/housRental/img/appLogo2.png">
-  <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:300,400,700">
+        <link rel="shortcut icon" href="<?php echo $hostUrl ?>/housRental/img/appLogo2.png">
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+        <link rel="stylesheet" href="/housRental/css/modern.css?v=20261220">
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/_assets/js/index.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.mobile-1.4.5.min.js"></script>      
@@ -245,7 +247,7 @@ window.onload = function () {
      
       <a href="#" class="jqm-search-link ui-nodisc-icon ui-alt-icon ui-btn-right ui-btn ui-icon-audio  ui-btn-icon-notext ui-corner-all" data-role="button" role="button">Search</a> 
     </div><!-- /header -->
-<? //   echo $isPush."=====".$_PUSHINFO;?>
+<?php //   echo $isPush."=====".$_PUSHINFO;?>
 <input type="hidden"  id="his1"  >
 <input type="hidden"  id="his2"  >
 <input type="hidden"  id="his3"  >

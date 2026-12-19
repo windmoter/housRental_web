@@ -55,12 +55,11 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 </style>
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/reset.css"> 
-        <h3    >의무사항 안내
-       </h3>    
+        <h3>의무사항 안내</h3>    
        
 
 <div class="box">
-             <?
+             <?php
 	include($mainRoot  ."/stock/include/AD_320_100.php");  	
 	?>     
                 
@@ -107,7 +106,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                     </table>
                 </div>
                 <!-- // -->    
-                                               <?
+                                               <?php
 	include($mainRoot  ."/stock/include/AD_320_50.php");  	
 	?>                 
                 <!-- 기타 의무사항 -->
