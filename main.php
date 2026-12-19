@@ -75,7 +75,7 @@ function getAndroidData(data){
                 </h3>
                 <div data-role="popup" id="popupCloseRight3" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 임대사업자란?</strong><br>주택임대사업자 등록 자격·절차·혜택·의무사항을 안내합니다.</p>
+                    <p><strong>※ 임대사업자란?</strong><br>임대사업자 등록 자격·절차·혜택·의무사항을 안내합니다.</p>
                 </div>
                 <div class="card-links">
                     <p><a href="/housRental/rentalWhy.php" data-ajax="false">❓ 임대사업자란?</a></p>

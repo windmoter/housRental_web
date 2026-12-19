@@ -45,13 +45,13 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
          <meta http-equiv="content-type" content="text/html; charset=UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="naver-site-verification" content="5b2aef2d1ca41fd28a5b624046cbb2d2cf4b8c03"/>
-        <title>주택임대사업자</title>
+        <title>임대사업자</title>
         
-        <meta name="description" content="주택임대사업자 계산기와 등록 안내">
+        <meta name="description" content="임대사업자">
         <meta name="robots" content="index,follow">
         <meta property="og:type" content="website">
-		<meta property="og:title" content="주택임대사업자">
-		<meta property="og:description" content="주택임대사업자, 주택임대사업자 계산기, 일반임대사업자">
+		<meta property="og:title" content="임대사업자">
+		<meta property="og:description" content="임대사업자, 주택임대사업자, 일반임대사업자">
 		<meta property="og:image" content="<?php echo $hostUrl ?>/housRental/img/appLogo2.png">
 		<meta property="og:url" content="<?php echo $hostUrl ?>/housRental/main.php">
         <link rel="canonical" href="<?php echo $hostUrl ?>/housRental/main.php">
