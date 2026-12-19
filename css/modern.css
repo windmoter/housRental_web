@@ -1200,7 +1200,10 @@ body .jqm-footer.ui-footer-fixed:not(#adBottom) a {
 body .jqm-footer .foot-sep { margin: 0 4px; color: #CBD5E1; }
 body .jqm-footer .foot-brand { margin-left: 4px; color: #94A3B8; }
 
-/* 하단 고정 광고: 내용·버튼을 가리지 않도록 여백을 둔 띠 형태로 */
+/* 하단 고정 광고: 배너를 화면 바닥에 4px 여백으로 밀착시킨다.
+   env(safe-area-inset-bottom)은 쓰지 않는다: 앱 WebView(edge-to-edge + 루트 뷰 systemBars 패딩)는
+   이미 내비게이션 바만큼 줄어든 상태인데도 env()가 내비게이션 바 높이를 다시 돌려줘
+   배너 아래에 50px 안팎의 흰 띠가 이중으로 생기기 때문. */
 body #adBottom.ui-footer {
   position: fixed !important;
   width: auto !important;
@@ -1210,7 +1213,7 @@ body #adBottom.ui-footer {
   bottom: 0 !important;
   z-index: 950;
   margin: 0 !important;
-  padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 4px 8px !important;
   min-height: 0 !important;
   background: rgba(255, 255, 255, .97) !important;
   border: none !important;
