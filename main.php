@@ -5,10 +5,6 @@ header('Content-Type: text/html;charset=utf-8'); //header()
 
 include("/hosting/windmoter/html/housRental/include/header.php"); 
 ?>   
-<style>
-#verUp { display:none; background:#fff3cd; border:1px solid #ffe69c; color:#664d03; border-radius:8px; padding:10px 12px; margin:0 0 10px; font-size:14px; line-height:1.5; }
-#verUp a { color:#0b5ed7; font-weight:600; text-decoration:underline; }
-</style>
 <script type="text/javascript">
 <!--
  
@@ -34,17 +30,6 @@ $(function(){
 // app에서 버전 정보 보냄 
 function getAndroidData(data){   
     appBainding ="Y";
-    if(parseFloat(data) <  1.11 || "" == "<?php echo $_TOKEN;?>"  ){   
-        var verUp = document.getElementById('verUp');
-        if(!verUp){ return; }
-        var storeUrl = "https://play.google.com/store/apps/details?id=web.stock.com.housRental";
-        verUp.style.display = "block";
-        if(parseFloat(data) == 0){
-            verUp.innerHTML = "<a target='_blank' rel='noopener' href='" + storeUrl + "'>하위 버전은 '제거' 후 재설치해야 알림을 받을 수 있습니다. Google Play에서 '임대사업자' 앱 확인 →</a>";
-        }else{
-            verUp.innerHTML = "<a target='_blank' rel='noopener' href='" + storeUrl + "'>Google Play로 이동 → ('제거' 후 재설치해야 알림을 받을 수 있습니다.)</a>";
-        }
-    }
  } 
  
 //-->
@@ -52,9 +37,6 @@ function getAndroidData(data){
 <!-- content -->
     <div class="ui-content jqm-content dashboard-container">
         
-        <!-- 구버전 앱 안내 배너 (getAndroidData가 표시) -->
-        <div id="verUp"></div>
-
         <div class="ad-banner">
              <?php include($mainRoot  ."/stock/include/AD_320_50.php");?>            
         </div>
