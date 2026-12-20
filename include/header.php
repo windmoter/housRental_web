@@ -8,6 +8,7 @@ header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
  
 $_TOKEN = $_REQUEST["token"] ?? '';
+if (!isset($_KEY_NM)) { $_KEY_NM = "임대사업자"; } // rentalPut.php 등에서 참조(미정의 시 PHP 경고가 JS로 새는 것 방지)
 $_TOKEN_FCM_ID = ""; // 토큰 키 값
 $_PUSHINFO = ""; // 설정된 정보 (부천|인천|)
 //$_KEY_NM = "";
