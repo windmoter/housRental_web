@@ -49,6 +49,13 @@ function getAndroidData(data){
              <?php include($mainRoot  ."/stock/include/AD_320_50.php");?>            
         </div>
 
+        <!-- 과태료 D-Day 보드 슬림 요약: 저장 전에는 안내 1줄, 저장 후에는 가장 임박한 일정 1건 + 등록 물건 수 (js/dday.js가 갱신) -->
+        <div class="dday-mini" id="ddayMini">
+            <a href="/housRental/dday.php" data-ajax="false" id="ddayMiniLink">
+                <span class="dday-mini-text" id="ddayMiniText">🚨 내 물건 과태료 D-Day 보드 — 계약·변경신고·보증보험 만료일 체크 →</span>
+            </a>
+        </div>
+
         <div class="card-grid">
             <!-- Rental Calculator Card -->
             <div class="dashboard-card">
@@ -132,5 +139,6 @@ include($mainRoot  ."/housRental/include/menu_search.php");?>
 
 
 <!--   <iframe src="http://m.sej.woobi.co.kr/stock/sej_epsInsert/epsInsert.php" style="visibility:hidden;display:none"></iframe>  -->
+<script src="/housRental/js/dday.js?v=20261220d"></script>
 </body>
 </html>

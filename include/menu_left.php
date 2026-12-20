@@ -1,6 +1,7 @@
             <div data-role="panel" class="jqm-navmenu-panel" data-position="left" data-display="overlay" data-theme="a">
                         <ul class="jqm-list ui-alt-icon ui-nodisc-icon">
               <li data-filtertext="demos homepage" data-icon="home"><a href="/housRental/main.php"  data-ajax="false">Home</a></li> 
+              <li data-filtertext="과태료 디데이 D-Day 보드"><a href="/housRental/dday.php" data-ajax="false">과태료 D-Day 보드</a></li> 
                          
               <li data-role="collapsible" data-enhanced="true" data-collapsed-icon="carat-d" data-expanded-icon="carat-u" data-iconpos="right" data-inset="false" class="ui-collapsible ui-collapsible-themed-content ui-collapsible-collapsed">
               

@@ -669,6 +669,23 @@ $(document.body).ready(function(){
 			</span>
 		</div>
 		<div class="btn-group align-center mg-t18" id="calcMethod"><button class="btn btn-type5" type="button" onclick="fn_calc_n();" style="width:78px;">계산하기</button>&nbsp;&nbsp;&nbsp;<button class="btn btn-type9" type="button" onclick="fn_reset();" style="width:78px;">초기화</button></div>
+
+		<!-- ▼ 5% 상한 3안 비교 (보증금↑ vs 월세↑) : Js: /housRental/js/culucrease_compare.js -->
+		<div class="hr3-box" id="hr3Box">
+			<div class="hr3-head">
+				<strong>⚖️ 보증금↑ vs 월세↑ 3안 비교표</strong>
+				<span class="hr3-sub">5% 상한 기준</span>
+			</div>
+			<div class="hr3-rate-row">
+				<label for="hrCnvRsRt">전월세 전환율</label>
+				<input type="number" id="hrCnvRsRt" name="hrCnvRsRt" step="0.01" min="0.01" max="20" inputmode="decimal" value="4.75" data-role="none">
+				<span>%</span>
+				<button type="button" class="hr3-calc-btn" id="hr3CalcBtn" data-role="none" onclick="fn_compare3();">5% 상한 3안 계산</button>
+			</div>
+			<p class="hr3-note">※ 적용 전환율은 계약·기준금리에 맞게 조정하세요. (기본값 = 한국은행 기준금리 + 월차임 전환 산정률)</p>
+			<div id="hr3Result" class="hr3-result" hidden></div>
+		</div>
+
 		<div class="guide-text" style="font-size:11px;">
         	<span>※</span>
             <span>임대료 인상률 = (변경후 환산보증금 - 변경전 환산보증금) ÷ 변경전 환산보증금 x 100</span>
@@ -860,6 +877,7 @@ include($mainRoot  ."/housRental/include/footer.php");?>
 <?php 
 include($mainRoot  ."/housRental/include/menu_search.php");?> 
 
+<script src="/housRental/js/culucrease_compare.js?v=20261220d"></script>
                 
 </div> 
 </body>
