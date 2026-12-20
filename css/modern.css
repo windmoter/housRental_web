@@ -111,9 +111,9 @@ body .ui-header.jqm-header h2 a {
 
 body .ui-header.jqm-header h2 img {
   display: block;
-  height: 31px !important;
+  height: 44px !important;
   width: auto !important;
-  max-width: 220px;
+  max-width: 240px;
 }
 
 body .ui-header.jqm-header p {

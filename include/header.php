@@ -63,7 +63,7 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
         <link rel="shortcut icon" href="<?php echo $hostUrl ?>/housRental/img/appLogo2.png">
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-        <link rel="stylesheet" href="/housRental/css/modern.css?v=20261220e">
+        <link rel="stylesheet" href="/housRental/css/modern.css?v=20261220f">
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/_assets/js/index.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.mobile-1.4.5.min.js"></script>      
@@ -240,8 +240,7 @@ window.onload = function () {
 </script>
     <div data-role="header" class="jqm-header"  ><!--1_336x75.png , 2_322x75.png-->
     
-                <h2><a href="/housRental/main.php" title="stock magic" data-ajax="false"><img src="/housRental/img/webLogo2.png?test=1" alt="stock"></a></h2>
-                <p>UPDATE DAY : <?php echo $updateViewDay?> 일 </p>
+                <h2><a href="/housRental/main.php" title="임대사업자" data-ajax="false"><img src="/housRental/img/webLogo2_trim.png" alt="임대사업자"></a></h2>
         <a href="#" class="jqm-navmenu-link ui-btn ui-btn-icon-notext ui-corner-all ui-icon-bars ui-nodisc-icon ui-alt-icon ui-btn-left">Menu</a> 
 <!--         <a href= "javascript:window.location.reload(true);" class="ui-btn ui-btn-icon-notext ui-corner-all ui-icon-refresh ui-nodisc-icon ui-alt-icon ui-btn-right">Search</a> 
         <a href= "javascript:window.history.back();" class="ui-btn ui-btn-icon-notext ui-corner-all ui-icon-back ui-nodisc-icon ui-alt-icon ui-btn-right">Search</a> -->
