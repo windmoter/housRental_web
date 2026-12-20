@@ -67,12 +67,31 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 </style>
 <link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
         <h3    >등록혜택 안내
-       </h3>    
+       </h3>
+
+   <!-- 2018년 기준 고지 + 현행 핵심 기준 요약 (2025~2026) -->
+   <div class="rental-plus-old-notice" style="background:#FFF4E5;border:2px solid #F59E0B;border-radius:10px;padding:14px 16px;margin:15px 0 12px;line-height:1.6;color:#7C2D12;font-size:14px;">
+       <p style="margin:0 0 8px;font-weight:bold;font-size:15px;">[참고: 2018년 과거 발표 기준 — 현행과 다름]</p>
+       <p style="margin:0;">아래 <strong>지방세·임대소득세·양도소득세·종합부동산세·건강보험료·자금지원</strong> 표는 2018년 당시 렌트홈 자료를 기준으로 작성된 내용입니다. 2020년 7월 대책 이후 등록 유형과 세제 혜택이 여러 차례 바뀌었으므로, 지금 등록하거나 혜택을 받으려면 아래 <strong>현행 핵심 기준(2025~2026)</strong>과 공식 사이트에서 최신 내용을 확인하시기 바랍니다.</p>
+   </div>
+
+   <div class="rental-plus-current" style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:14px 16px;margin:15px 0 12px;line-height:1.65;color:#1E3A8A;font-size:14px;">
+       <p style="margin:0 0 10px;font-weight:bold;font-size:16px;color:#1D4ED8;">현행 핵심 기준 (2025~2026, 렌트홈 2025.6 안내 참고)</p>
+       <ul style="margin:0;padding-left:18px;">
+           <li><strong>등록 유형·의무기간</strong> : 공공지원 10년 / 장기일반 10년 / 단기 6년. <strong>아파트(도시형 생활주택 제외)는 장기일반 매입임대와 단기임대 등록 대상에서 제외</strong>됩니다(현행 「민간임대주택에 관한 특별법」).</li>
+           <li><strong>아파트·단기임대 연혁</strong> : 2017년 4년 단기임대 도입 → 2020년 7·10 대책으로 아파트 매입임대·4년 단기임대 폐지(장기일반 의무기간 8년→10년) → 2025.6.4부터 <strong>비아파트 6년 단기임대</strong> 재도입(매입형 수도권 공시가격 4억·비수도권 2억 이하 등 요건 충족 시 세제혜택). 2022년 말 아파트 매입임대 부활 방안이 발표되었으나 현행 법령에는 반영되지 않았습니다.</li>
+           <li><strong>취득세·재산세 감면</strong> : 10년 민간등록임대는 2027.12.31까지 감면 혜택이 있습니다(렌트홈 2025.6 기준). 취득세는 신축·최초분양 공동주택·오피스텔 등 일정 요건에서 60㎡ 이하 100%(취득세 200만원 초과 시 85%), 60㎡ 초과(20호 이상) 50% 감면이며 기축 매입은 대상이 아닙니다. 재산세는 40㎡ 이하 100%(재산세 50만원 초과 시 85%), 40~60㎡ 75%, 60~85㎡ 50% 감면입니다.</li>
+           <li><strong>임대소득세</strong> : 2019년 귀속 소득부터 2천만원 이하 비과세는 종료되고 분리과세가 시행되었습니다. 등록사업자는 요건 충족 시 2028.12.31까지 85㎡ 이하·기준시가 6억 이하 주택 1호 75%, 2호 이상 50% 세액감면을 받을 수 있고, 분리과세 필요경비율 60%·기본공제 400만원이 적용됩니다.</li>
+           <li><strong>양도소득세·종합부동산세</strong> : 요건을 충족한 등록임대주택은 장기보유특별공제(8년 이상 50%, 10년 이상 70% 등), 다주택자 중과배제, 종부세 합산배제가 적용될 수 있습니다. 등록 시기·지역·가격·호수 기준에 따라 달라지므로 공식 안내를 확인하세요.</li>
+           <li><strong>건강보험료 경감</strong> : 지자체·세무서 등록을 모두 2020.12.31 이전에 마친 사업자가 대상(4년 임대 40%, 장기 80% 경감)이며, 지금 새로 등록하는 사업자는 해당되지 않습니다.</li>
+       </ul>
+   </div>    
    <div class="tab-group type2 mg-t38"> 
  
                     <div class="tab-box on">
+                        <p style="margin:0 0 10px;padding:8px 10px;background:#FFF4E5;border:1px solid #F59E0B;border-radius:6px;color:#7C2D12;font-size:13px;font-weight:bold;">[참고: 2018년 과거 발표 기준 — 현행과 다름]</p>
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>지방세</p>
-                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>현행</p>
+                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>2018년 당시 기준(과거)</p>
                         <div class="scroll-hint mg-l15 mg-r15">좌우로 스크롤 하시면 전체 내용을 볼 수 있습니다 ↔</div>
                         <div class="table-group page-table mg-t18 mg-l15 mg-r15">
                             <table>
@@ -149,7 +168,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                         
  
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>임대소득세</p>
-                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>현행</p>
+                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>2018년 당시 기준(과거)</p>
                         <div class="scroll-hint mg-l15 mg-r15">좌우로 스크롤 하시면 전체 내용을 볼 수 있습니다 ↔</div>
                         <div class="table-group page-table mg-t18 mg-l15 mg-r15">
                             <table>
@@ -198,7 +217,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                             </ul>
                         </div>
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>양도소득세</p>
-                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>현행</p>
+                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>2018년 당시 기준(과거)</p>
                         <div class="scroll-hint mg-l15 mg-r15">좌우로 스크롤 하시면 전체 내용을 볼 수 있습니다 ↔</div>
                         <div class="table-group gray mg-t18 mg-l15 mg-r15">
                             <table>
@@ -321,7 +340,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 	//include($mainRoot  ."/stock/include/AD_320_50_list20.php");  	
 	?>                           
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>종합부동산세</p>
-                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>현행</p>
+                        <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>2018년 당시 기준(과거)</p>
                         <div class="scroll-hint mg-l15 mg-r15">좌우로 스크롤 하시면 전체 내용을 볼 수 있습니다 ↔</div>
                         <div class="table-group gray mg-t18 mg-l15 mg-r15">
                             <table>
@@ -418,6 +437,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                     </div>
                     
                     <div class="tab-box">
+                        <p style="margin:0 0 10px;padding:8px 10px;background:#FFF4E5;border:1px solid #F59E0B;border-radius:6px;color:#7C2D12;font-size:13px;font-weight:bold;">[참고: 2018년 과거 발표 기준 — 현행과 다름]</p>
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>주택임대사업자 자금지원</p>
                         <p class="mg-t18 mg-l15 bold font14 color-gray666"><i class="circle small gray mg-r10"></i>임대사업자로 등록하고자 하는 자는 주택도시기금에서 주택의 건설·매입자금을 지원받을 수 있습니다.</p>
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>임대사업자 대상 건설·매입 자금 지원</p>
@@ -859,7 +879,17 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                 </div>
 
 			
-        출처 : <a href="https://www.renthome.go.kr/">렌트홈 </a>
+        <div class="rental-plus-official" style="background:#F0FDF4;border:1px solid #86EFAC;border-radius:10px;padding:14px 16px;margin:16px 0 12px;font-size:14px;line-height:1.7;color:#166534;">
+            <p style="margin:0 0 6px;font-weight:bold;">공식 확인 링크</p>
+            <ul style="margin:0;padding-left:18px;">
+                <li>국세청 홈택스 : <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">https://www.hometax.go.kr</a> (주택임대소득 신고·세금)</li>
+                <li>국세청 주택임대소득 신고안내 : <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7678&amp;mi=2250" target="_blank" rel="noopener">바로가기</a></li>
+                <li>렌트홈 : <a href="https://www.renthome.go.kr" target="_blank" rel="noopener">https://www.renthome.go.kr</a> — 등록혜택 안내 <a href="https://www.renthome.go.kr/webportal/cont/rgstBenefitGdncView.open" target="_blank" rel="noopener">바로가기</a>, 임대사업자란 <a href="https://www.renthome.go.kr/webportal/cont/rntBizmnInfoView.open" target="_blank" rel="noopener">바로가기</a></li>
+            </ul>
+            <p style="margin:8px 0 0;">세부 요건·감면율은 등록 유형·시점·지역·주택가격에 따라 다르므로 관할 지자체 세무부서와 국세청(세무서)에 확인하시기 바랍니다.</p>
+        </div>
+
+        출처 : <a href="https://www.renthome.go.kr/">렌트홈 </a> (2018년 당시 자료)
                             
 </div>       
  

@@ -198,10 +198,10 @@ window.onload = function () {
 
 
   function numberString(x) {
+      var v = String(x.value == null ? "" : x.value).replace(/,/gi, "");
+      if(!isNaN(v)  ) { // true
  
-      if(!isNaN(x.value )  ) { // true
- 
-        $('#'+$(x).attr('id')+'View').text(numberToKorean(x.value));
+        $('#'+$(x).attr('id')+'View').text(numberToKorean(v));
       }else{
          alert( "숫자로 입력 해 주세요.");
          return false;

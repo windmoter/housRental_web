@@ -68,59 +68,55 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 	}
 	
  
+	// 쉼표가 들어간 금액(예: 100,000,000)도 숫자로 변환
+	function fn_num(v) {
+		var s = String(v == null ? "" : v).replace(/,/gi, "").replace(/^\s+|\s+$/g, "");
+		if (s === "") return 0;
+		var n = Number(s);
+		return isNaN(n) ? NaN : n;
+	}
+
 	function fn_calc_n() {
 
   		/**
   			지역변수 선언
   		**/
-  		var bargainCost = $("#bargainCost").val();
-  		var unitCost = $("#unitCost").val();
-   	  var guaranteeCost = $("#guaranteeCost").val();
-   	  var geldCost = $("#geldCost").val();
-  		var loanCost = $("#loanCost").val();
-  		var interestCost = $("#interestCost").val();
-  		if(!bargainCost )	{	  bargainCost = 0; }else{ parseInt(bargainCost.replace(/,/gi, "")); }
-  		if(!unitCost )	{	  unitCost = 0; }else{ parseInt(bargainCost.replace(/,/gi, ""));}
-  		if(!guaranteeCost )		{  guaranteeCost = 0; }else{ parseInt(bargainCost.replace(/,/gi, ""));}
-  		if(!geldCost )		{  geldCost = 0; }else{ parseInt(bargainCost.replace(/,/gi, ""));}
-  		if(!loanCost )		{  loanCost = 0; }else{ parseInt(bargainCost.replace(/,/gi, ""));}
-  		if(!interestCost )	{	  interestCost = 0; }else{ parseInt(bargainCost.replace(/,/gi, ""));}		  		  		
-  		var bargainCostTot = 0; 
- 	 		var unitCostTot = 0; 	
- 	 		var resultCostTot = 0; 
-      if(!isNaN(bargainCost ) && !isNaN(unitCost ) && !isNaN(guaranteeCost )&& !isNaN(geldCost )&& !isNaN(loanCost )&& !isNaN(interestCost ) ) { // true
-        //통과
-        if(loanCost &&  !interestCost){ 
-          alert( "대출금입력 시 대출이자를 기입하셔야합니다.");
-           return false;
-        }
-        if(!loanCost &&  interestCost){ 
-          alert( "대출이자입력 시 대출금을 기입하셔야합니다.");
-           return false;
-        }        
-      }else{
+  		var bargainCost = fn_num($("#bargainCost").val());      // 매매가
+  		var unitCost = fn_num($("#unitCost").val());            // 부대비용(취득세·등기비 등)
+  		var guaranteeCost = fn_num($("#guaranteeCost").val());  // 보증금(임차인에게 받은 보증금)
+  		var geldCost = fn_num($("#geldCost").val());            // 월세
+  		var loanCost = fn_num($("#loanCost").val());            // 금융대출
+  		var interestCost = fn_num($("#interestCost").val());    // 대출이자율(연 %)
+  		var bargainCostTot = 0;
+  		var unitCostTot = 0;
+  		var resultCostTot = 0;
+
+      if(isNaN(bargainCost) || isNaN(unitCost) || isNaN(guaranteeCost) || isNaN(geldCost) || isNaN(loanCost) || isNaN(interestCost)) {
          alert( "숫자로 입력 해 주세요.");
          return false;
       }
-  	  
-  		
+      if(loanCost &&  !interestCost){
+          alert( "대출금입력 시 대출이자를 기입하셔야합니다.");
+           return false;
+      }
+      if(!loanCost &&  interestCost){
+          alert( "대출이자입력 시 대출금을 기입하셔야합니다.");
+           return false;
+      }
+
      /*
-     	총 수입: 50만원X12개월 = 600만원
-    	총 지출: 1억원 - 1000만원(보증금받은것) = 9000만원
-    	600만원/9000만원 = 0.666 *100 = 6.6%
-    	
-    	총 수입: 50만원X12개월 = 600만원 - 이자비용(7000만원X0.04=280만원) = 320만원.
-    	총 지출: 3000만원 -1000만원(보증금받은것) = 2000만원
-    	320만원/2000만원 = 약 0.16 *100 = 16%
-    	*/
+     	총 수입(연 순수익): 월세 x 12 - 대출이자(대출금 x 연이자율)
+     	총 지출(실투자금): 매매가 + 부대비용 - 보증금(받은 것) - 대출금
+     	예) 매매가 1억, 보증금 1,000만, 월세 50만: 600만 / 9,000만 = 6.67%
+     	예) 위 + 대출 7,000만(연 4%): (600만 - 280만) / (3,000만 - 1,000만) = 320만 / 2,000만 = 16.00%
+     */
     	if(loanCost &&  interestCost){  //대출이 있는경우
-    	  bargainCostTot =  (geldCost * 12)- (loanCost * ( interestCost / 100))  ;
-    	  unitCostTot =  bargainCost -loanCost - unitCost  
+    	  bargainCostTot =  (geldCost * 12) - (loanCost * ( interestCost / 100))  ;
+    	  unitCostTot =  bargainCost + unitCost - loanCost - guaranteeCost;
     	}else{
      	  bargainCostTot =  (geldCost * 12)  ;
-    	  unitCostTot =  bargainCost - unitCost     	  
-    	}   
-   ;
+    	  unitCostTot =  bargainCost + unitCost - guaranteeCost;
+    	}
     	if(bargainCostTot > 0  && unitCostTot > 0){  
       	resultCostTot =  (bargainCostTot /  unitCostTot) * 100 ;
     	}
@@ -222,12 +218,12 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 						</td>
 					</tr>
 					<tr id="kBankStdDesc0" style="">
-						<th>대출이자</th>
+						<th>대출이자<br>(연 %)</th>
 						<td colspan="2">
 							<div class="box-group align-center">
 								<div class="box">
 									<div class="inr">
-										<input type="text" id="interestCost" name="interestCost" maxlength="5"    maxlength="15" >
+										<input type="text" id="interestCost" name="interestCost" maxlength="5" placeholder="예: 4.5" >
 								
 									</div>
 								</div>
@@ -243,6 +239,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 		</div>
 		<div class="guide-text" style="font-size:13px;">
         	<span>※</span>
+            <span>	- 계산식: 연 순수익(월세×12 − 대출금×연이자율) ÷ 실투자금(매매가 + 부대비용 − 보증금 − 대출금) × 100<BR></span>
             <span>	- 금리가 저렴하고, 부동산 가치가 올라가는 시기에는 대출금을 이용한 투자를 많이 하게 되는 것입니다.<BR>
 	수익률 차이가 많이 나기 때문이죠.<BR>
 	- 그렇지만, 대출금 비율이 너무 많을 경우, 공실 기간이 길어진다거나 할 경우 위기가 닥칠 수도 있습니다. <BR>
