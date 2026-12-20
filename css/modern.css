@@ -2084,3 +2084,225 @@ body .dday-mini-count {
   body .hr3-rate-row input[type="number"] { width: 70px; }
   body .hr3-calc-btn { max-width: none; }
 }
+
+/* ==========================================================================
+   외부 renthome 공통 CSS(common.css·reset.css) 제거에 따른 최소 보강
+   - 느린 외부 스타일시트(www.renthome.go.kr)를 더 이상 불러오지 않으므로
+     안내 페이지가 쓰던 유틸리티 클래스·탭 표시 규칙만 로컬에 최소한으로 둔다.
+   ========================================================================== */
+body .align-left { text-align: left !important; }
+body .align-center { text-align: center !important; }
+body .align-right { text-align: right !important; }
+body .valign-middle { vertical-align: middle !important; }
+body .dis-ib { display: inline-block !important; }
+body .dis-bl { display: block !important; }
+body .width-auto { width: auto !important; }
+body .border-t0 { border-top: 0 !important; }
+body .border-l0 { border-left: 0 !important; }
+
+body .circle {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--hr-primary-600);
+  vertical-align: middle;
+}
+body .circle.small { width: 7px; height: 7px; }
+body .circle.sky { background: #25b7d3; }
+body .circle.gray { background: #64748B; }
+
+body .bullet { color: var(--hr-text-2); padding-left: 15px; word-break: keep-all; }
+body .bullet:before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: -3px 8px 0 -13px;
+  border-radius: 50%;
+  background: #333;
+  vertical-align: middle;
+}
+body .bullet.blueDeep:before { background: #0b579e; }
+body .bullet.grayDeep:before { background: #7a7a7a; }
+body .bullet.cyanDeep:before { background: #206c5e; }
+body .bullet.none:before { background: none; }
+
+body .textBlue { color: #54628f !important; }
+body .pd20 { padding: 20px !important; }
+body .mg-t5 { margin-top: 5px !important; }
+body .mg-r10 { margin-right: 10px !important; }
+body .mg-r15 { margin-right: 15px !important; }
+body .mg-l4 { margin-left: 4px !important; }
+body .mg-l10 { margin-left: 10px !important; }
+body .mg-l15 { margin-left: 15px !important; }
+
+body .bgBlueLight { background: #E8EEFB !important; }
+body .bgBlueLight2 { background: #F8FAFC !important; }
+body .bgBlueLight3 { background: #EFF4FF !important; }
+body .bgGrayLight { background: #F8FAFC !important; }
+body .bgWhiteLight { background: #FFFFFF !important; }
+body .bgWhiteLight2 { background: #FFFFFF !important; }
+
+body .form-title {
+  position: relative;
+  margin: 0 0 10px !important;
+  padding-left: 14px;
+  font-weight: 800;
+  color: var(--hr-primary);
+}
+body .form-title:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 15px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--hr-primary-600);
+}
+
+body .tab-group .tab-box { display: none !important; }
+body .tab-group .tab-box.on { display: block !important; }
+
+body ul.list-normal,
+body ul.list-txt { list-style: none; }
+
+body .bankBox {
+  margin: 15px 15px 0;
+  padding: 28px 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--hr-border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   culucrease.php — 세입자 재계약 안내 문자 1초 복사 (3안 비교 결과 하단)
+   ========================================================================== */
+body .hr3-sms[hidden] { display: none !important; }
+
+body .hr3-sms {
+  margin-top: 12px;
+  padding: 12px;
+  background: #F8FBFF;
+  border: 1.5px solid #BFDBFE;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+body .hr3-sms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+body .hr3-sms-head strong {
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--hr-primary);
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+
+body .hr3-sms-tones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+body .hr3-sms-tone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--hr-border);
+  border-radius: 10px;
+  color: var(--hr-text-2);
+  font-family: var(--hr-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body .hr3-sms-tone.is-on {
+  background: var(--hr-primary-600);
+  border-color: var(--hr-primary-600);
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, .24);
+}
+
+body .hr3-sms-tone:active { transform: translateY(1px); }
+
+body .hr3-sms-body {
+  margin: 0;
+  padding: 10px 11px;
+  min-height: 44px;
+  background: #FFFFFF;
+  border: 1px solid var(--hr-border);
+  border-radius: 10px;
+  color: var(--hr-text);
+  font-family: var(--hr-font);
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body .hr3-sms-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  margin: 8px 0 0;
+  padding: 0 14px;
+  background: var(--hr-primary-600);
+  border: none;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-family: var(--hr-font);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .28);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body .hr3-sms-copy:active {
+  background: var(--hr-primary-700);
+  transform: translateY(1px);
+}
+
+body .hr3-sms-msg {
+  margin: 8px 0 0 !important;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 12.5px !important;
+  font-weight: 700;
+  line-height: 1.45 !important;
+  text-align: center;
+  word-break: keep-all;
+}
+
+body .hr3-sms-msg[hidden] { display: none !important; }
+body .hr3-sms-msg.is-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857 !important; }
+body .hr3-sms-msg.is-err { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C !important; }

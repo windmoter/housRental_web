@@ -116,11 +116,11 @@ function getAndroidData(data){
                 </h3>
                  <div data-role="popup" id="popupCloseRight2_dup" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 알림 설정 안내</strong><br>알리미 앱에서 알림을 설정해 주세요.</p>
+                    <p><strong>※ 알리미</strong><br>과태료 D-Day 보드에서 계약 만료·변경신고·보증보험 만료일을 자동으로 세어 드립니다. 새 물건을 등록하면 가장 임박한 기한을 메인에 보여 드려요.</p>
                 </div>
                 <div class="card-links">
-                    <p><a href="#" data-ajax="false">🔔 임대 수익률 알림</a></p>
-                    <p><a href="#" data-ajax="false">🔔 임대 한도 알림</a></p>
+                    <p><a href="/housRental/dday.php" data-ajax="false">🚨 과태료 D-Day 보드</a></p>
+                    <p><a href="/housRental/dday.php#ddayFormCard" data-ajax="false">➕ 새 물건 D-Day 등록</a></p>
                 </div>
             </div>
         </div>
@@ -149,6 +149,6 @@ include($mainRoot  ."/housRental/include/menu_search.php");?>
 
 
 <!--   <iframe src="http://m.sej.woobi.co.kr/stock/sej_epsInsert/epsInsert.php" style="visibility:hidden;display:none"></iframe>  -->
-<script src="/housRental/js/dday.js?v=20261220d"></script>
+<script src="/housRental/js/dday.js?v=20261220e"></script>
 </body>
 </html>

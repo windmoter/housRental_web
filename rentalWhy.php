@@ -50,7 +50,6 @@ include("/hosting/windmoter/html/housRental/include/header.php");
     }
     .font18 { font-size: 1.2rem !important; }
 </style>
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
         <h3>임대사업자란?</h3>  
      <div class="box-group mg-t38">
                     <div class="box">

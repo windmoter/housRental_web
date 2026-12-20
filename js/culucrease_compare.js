@@ -1,16 +1,19 @@
 /* ==========================================================================
-   culucrease.php — 보증금↑ vs 월세↑ 5% 상한 3안 비교
+   culucrease.php — 보증금↑ vs 월세↑ 5% 상한 3안 비교 + 세입자 재계약 안내 문자 복사
    - 기존 계산기 입력값(변경 전 보증금 #bfChgRntGtn, 월세 #bfMnrnt)과
      전월세 전환율(#hrCnvRsRt)을 읽어 3가지 조합을 계산한다.
    - 기존 계산 로직·필드는 읽기만 하고 건드리지 않는다.
    - 환산보증금 = 보증금 + (월세 × 12) ÷ 전환율  (기존 culucrease.php 공식과 동일)
    - 5% 상한 인상분(환산보증금 기준 5%)을 보증금/월세에 나눠 반영한다.
+   - 3안 카드를 누르면 D-Day 링크와 함께 재계약 안내 문자(정중/간단) 숫자도 즉시 갱신된다.
    ========================================================================== */
 (function () {
   'use strict';
 
   var selectedIdx = 0;
   var lastOptions = [];
+  var lastCtx = null;
+  var smsTone = 'polite';
 
   function el(id) { return document.getElementById(id); }
 
@@ -107,10 +110,141 @@
     a.href = '/housRental/dday.php?deposit=' + Math.round(o.deposit) + '&rent=' + Math.round(o.rent);
   }
 
+  /* ---------- 세입자 재계약 안내 문자 (정중 / 간단) ---------- */
+  function changeLine(label, before, after) {
+    if (Math.round(before) === Math.round(after)) return label + ' ' + won(after) + ' (그대로)';
+    return label + ' ' + won(before) + ' → ' + won(after);
+  }
+
+  function buildSms(o, ctx, tone) {
+    var depositLine = changeLine('보증금', ctx.d0, o.deposit);
+    var rentLine = changeLine('월세', ctx.r0, o.rent);
+    if (tone === 'simple') {
+      return [
+        '재계약 조건 안내드립니다.',
+        depositLine,
+        rentLine,
+        '5% 상한 내 조건입니다. 확인 부탁드려요.'
+      ].join('\n');
+    }
+    return [
+      '안녕하세요, 임대인입니다.',
+      '다가오는 재계약 조건을 아래와 같이 안내드립니다.',
+      '',
+      '· ' + depositLine,
+      '· ' + rentLine,
+      '',
+      '법에서 정한 5% 상한 범위 안에서 조정한 조건입니다.',
+      '편하게 검토하시고 의견 주시면 감사하겠습니다.'
+    ].join('\n');
+  }
+
+  function hideSmsMsg() {
+    var msg = el('hr3SmsMsg');
+    if (!msg) return;
+    msg.hidden = true;
+    msg.textContent = '';
+    msg.classList.remove('is-ok', 'is-err');
+  }
+
+  function updateSms() {
+    var box = el('hr3SmsBox');
+    var out = el('hr3SmsText');
+    if (!box || !out || !lastCtx || !lastOptions.length) return;
+    var o = lastOptions[selectedIdx] || lastOptions[0];
+    out.textContent = buildSms(o, lastCtx, smsTone);
+    box.hidden = false;
+    hideSmsMsg();
+  }
+
+  function showSmsMsg(ok) {
+    var msg = el('hr3SmsMsg');
+    if (!msg) return;
+    msg.classList.toggle('is-ok', !!ok);
+    msg.classList.toggle('is-err', !ok);
+    msg.textContent = ok
+      ? '복사됐어요! 카톡·문자에 붙여넣으세요'
+      : '복사가 안 됐어요. 위 문자를 길게 눌러 직접 복사해 주세요.';
+    msg.hidden = false;
+    if (!ok) {
+      /* 실패하면 문자 본문을 선택해 두어 길게 눌러 복사하기 쉽게 한다 */
+      try {
+        var body = el('hr3SmsText');
+        var range = document.createRange();
+        range.selectNodeContents(body);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }
+  }
+
+  /* 안드로이드 WebView 호환 fallback: 숨긴 textarea + execCommand('copy') */
+  function legacyCopy(text) {
+    var ta = el('hr3SmsCopyArea');
+    if (!ta) {
+      ta = document.createElement('textarea');
+      ta.id = 'hr3SmsCopyArea';
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.setAttribute('tabindex', '-1');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+    }
+    ta.value = text;
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    try { ta.blur(); } catch (e) {}
+    return ok;
+  }
+
+  function copySms() {
+    var out = el('hr3SmsText');
+    if (!out) return;
+    var text = out.textContent || '';
+    if (!text) return;
+    var done = function (ok) { showSmsMsg(ok); };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+        return;
+      }
+    } catch (e) {}
+    done(legacyCopy(text));
+  }
+
+  function bindSmsUi() {
+    var box = el('hr3SmsBox');
+    if (!box || box.getAttribute('data-bound') === '1') return;
+    box.setAttribute('data-bound', '1');
+    box.querySelectorAll('.hr3-sms-tone').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        smsTone = btn.getAttribute('data-tone') === 'simple' ? 'simple' : 'polite';
+        box.querySelectorAll('.hr3-sms-tone').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        updateSms();
+      });
+    });
+    var copyBtn = el('hr3SmsCopy');
+    if (copyBtn) copyBtn.addEventListener('click', copySms);
+  }
+
   function render(data, d0, r0, rate) {
     var out = el('hr3Result');
     if (!out) return;
     lastOptions = data.options;
+    lastCtx = { d0: d0, r0: r0, rate: rate };
     if (selectedIdx >= lastOptions.length) selectedIdx = 0;
     var html = '' +
       '<div class="hr3-summary">' +
@@ -127,6 +261,7 @@
     out.innerHTML = html;
     out.hidden = false;
     updateDdayLink();
+    updateSms();
     out.querySelectorAll('.hr3-opt').forEach(function (btn) {
       btn.addEventListener('click', function () {
         selectedIdx = parseInt(btn.getAttribute('data-idx'), 10) || 0;
@@ -136,11 +271,13 @@
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         updateDdayLink();
+        updateSms();
       });
     });
   }
 
   window.fn_compare3 = function () {
+    bindSmsUi();
     initRateInput();
     var d0 = toNum(el('bfChgRntGtn') ? el('bfChgRntGtn').value : '');
     var r0 = toNum(el('bfMnrnt') ? el('bfMnrnt').value : '');
@@ -169,9 +306,14 @@
     }
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(initRateInput, 0); });
-  } else {
+  function boot() {
+    bindSmsUi();
     setTimeout(initRateInput, 0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();

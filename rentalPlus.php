@@ -65,7 +65,6 @@ include("/hosting/windmoter/html/housRental/include/header.php");
     }
     .font18 { font-size: 1.2rem !important; }
 </style>
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
         <h3    >등록혜택 안내
        </h3>
 
@@ -801,7 +800,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                         <p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>업무취급은행</p>
                         <div class="bankBox">
                             <ul>
-                               <li><a href="https://www.wooribank.com/" target="_blank" class="dis-ib valign-middle"><img src="https://www.renthome.go.kr/resources/images/jb_07.gif" alt="우리은행"></a>
+                               <li><a href="https://www.wooribank.com/" target="_blank" class="dis-ib valign-middle"><img src="/housRental/img/jb_07.gif" alt="우리은행"></a>
                                    <span class="dis-ib valign-middle">1599-0800</span>
                                </li>
                             </ul>

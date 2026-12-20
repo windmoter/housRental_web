@@ -91,7 +91,7 @@ include($mainRoot  ."/housRental/include/footer.php");?>
 <?php 
 include($mainRoot  ."/housRental/include/menu_search.php");?> 
 
-<script src="/housRental/js/dday.js?v=20261220d"></script>
+<script src="/housRental/js/dday.js?v=20261220e"></script>
 
 </div> 
 </body>

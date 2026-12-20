@@ -53,8 +53,6 @@ include("/hosting/windmoter/html/housRental/include/header.php");
     /* Override external CSS constraints if any */
     .width-auto { width: auto !important; }
 </style>
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/reset.css"> 
         <h3>의무사항 안내</h3>    
        
 
@@ -76,7 +74,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                             </tr>
                             <tr>
                                 <td rowspan="4" class="bgBlueLight" style="border-right:1px solid #d1d2d3; border-bottom:1px solid #d1d2d3;">
-                                    <img src="https://www.renthome.go.kr/resources/images/icon_table_content02.png" alt="임대차 계약 후">
+                                    <img src="/housRental/img/icon_table_content02.png" alt="임대차 계약 후">
                                     <p class="font16 bold mg-t10 line-height24 textBlue">임대차<br>계약 후</p>
                                 </td>
                                 <td class="bgBlueLight2 align-left pd20" style="border-right:1px solid #d1d2d3"> 
@@ -123,7 +121,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                             </tr>
                             <tr>
                                 <td rowspan="3" class="bgWhiteLight2" style="border-right:1px solid #d1d2d3; border-bottom:1px solid #d1d2d3;">
-                                    <img src="https://www.renthome.go.kr/resources/images/icon_table_content03.png" alt="기타">
+                                    <img src="/housRental/img/icon_table_content03.png" alt="기타">
                                     <p class="font16 bold mg-t10 line-height24 color-black333">기타</p>
                                 </td>
                                 <td class="bgGrayLight align-left pd20" style="border-right:1px solid #d1d2d3; border-top:1px solid #d1d2d3;"> 

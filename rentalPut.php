@@ -56,7 +56,6 @@ var _keyNm="<?php echo $_KEY_NM?>";
     }
     .font18 { font-size: 1.2rem !important; }
 </style>
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
         <h3>임대사업자등록 절차 안내</h3>    
  
       <div class="box">
@@ -65,7 +64,7 @@ var _keyNm="<?php echo $_KEY_NM?>";
       		<p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>등록자격 : 임대목적의 주택 소유자 및 소유예정자</p>
 	        <div>	
 	        	<div class="mg-t18">
-					<img src="https://www.renthome.go.kr/resources/images/contents11.jpg" width="100%" height="347" alt="임대사업자등록자격">	
+					<img src="/housRental/img/rentalPut_qualify.jpg" width="100%" height="347" alt="임대사업자등록자격">	
 	           	</div>
 	           	<div class="mg-t18 font14 line-height24">
 	             	<em style="margin-left:15px !important">※ 소유권 확보기한 내에 주택을 취득하지 못할 경우, 임대주택 등록이 말소 처리될 수 있습니다.</em><br>
@@ -77,7 +76,7 @@ var _keyNm="<?php echo $_KEY_NM?>";
 			<p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>등록절차</p>
 			<div>    
 				<div class="mg-t18">
-					<img src="https://www.renthome.go.kr/resources/images/contents12.jpg" width="100%" height="408" alt="임대사업자등록절차">
+					<img src="/housRental/img/rentalPut_procedure.jpg" width="100%" height="408" alt="임대사업자등록절차">
 				</div>
 				<div class="mg-t18 font14 line-height24">
 					<em style="margin-left:15px !important">※ 임대사업자 등록신청(온라인ㆍ방문) 시 면세사업자로 동시신청 가능</em><br>

@@ -9,8 +9,6 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 <!-- content -->
 <div role="main" class="ui-content jqm-content">
  
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/reset.css"> 
         <h3>임대료 상한 계산</h3>  
  
  
@@ -684,6 +682,20 @@ $(document.body).ready(function(){
 			</div>
 			<p class="hr3-note">※ 적용 전환율은 계약·기준금리에 맞게 조정하세요. (기본값 = 한국은행 기준금리 + 월차임 전환 산정률)</p>
 			<div id="hr3Result" class="hr3-result" hidden></div>
+
+			<!-- ▼ 3안 비교 결과 하단: 세입자 재계약 안내 문자 생성·복사 (JS: /housRental/js/culucrease_compare.js) -->
+			<div class="hr3-sms" id="hr3SmsBox" hidden>
+				<div class="hr3-sms-head">
+					<strong>💬 세입자 재계약 안내 문자 1초 복사</strong>
+				</div>
+				<div class="hr3-sms-tones" role="group" aria-label="문자 문구 톤 선택">
+					<button type="button" class="hr3-sms-tone is-on" data-tone="polite" data-role="none" aria-pressed="true">정중한 버전</button>
+					<button type="button" class="hr3-sms-tone" data-tone="simple" data-role="none" aria-pressed="false">간단한 버전</button>
+				</div>
+				<div class="hr3-sms-body" id="hr3SmsText" aria-live="polite"></div>
+				<button type="button" class="hr3-sms-copy" id="hr3SmsCopy" data-role="none">📋 문자 복사</button>
+				<p class="hr3-sms-msg" id="hr3SmsMsg" aria-live="polite" hidden></p>
+			</div>
 		</div>
 
 		<div class="guide-text" style="font-size:11px;">
@@ -877,7 +889,7 @@ include($mainRoot  ."/housRental/include/footer.php");?>
 <?php 
 include($mainRoot  ."/housRental/include/menu_search.php");?> 
 
-<script src="/housRental/js/culucrease_compare.js?v=20261220d"></script>
+<script src="/housRental/js/culucrease_compare.js?v=20261220e"></script>
                 
 </div> 
 </body>

@@ -24,8 +24,6 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 <!-- content -->
 <div role="main" class="ui-content jqm-content">
  
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/common.css"> 
-<link rel="stylesheet" type="text/css" href="https://www.renthome.go.kr/resources/css/reset.css"> 
         <h3    >임대료수익률 계산 
        </h3>  
  
