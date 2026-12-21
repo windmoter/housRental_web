@@ -87,7 +87,7 @@ var _keyNm="<?php echo $_KEY_NM?>";
 			<br>
 			<p class="mg-t18 bold font18 color-blue"><i class="circle sky mg-r10"></i>임대등록 전 유의사항</p>
 				<div class="mg-t18 font15 line-height24">
-					<em style="margin-left:15px !important"><em class="bold">①</em> 등록임대주택은 임대의무기간(10년 이상) 동안 임대하여야 하며 임대등록사업자의 개인적인 사정으로 말소 신청할 수 없습</em><em style="margin-left:35px !important">니다.</em><br>
+					<em style="margin-left:15px !important"><em class="bold">①</em> 등록임대주택은 임대의무기간(6년 또는 10년 이상) 동안 임대하여야 하며 임대등록사업자의 개인적인 사정으로 말소 신청할 수 없습</em><em style="margin-left:35px !important">니다.</em><br>
 					<em style="margin-left:15px !important"><em class="bold">②</em> 등록임대주택은 등록 이후부터 직전 임대료 대비 임대료 증액(5% 이내) 제한규정을 적용받으므로 임대사업자가 임의로 임</em><em style="margin-left:35px !important">대료를 조정할 수 없습니다.</em><br>
 					<em style="margin-left:15px !important"><em class="bold">③</em> 세제혜택은 주택유형, 기준시가, 면적, 등록시기, 임대의무기간 등에 따라 상이하므로 등록 전 국세청(세무서) 또는 시ㆍ군ㆍ</em><em style="margin-left:35px !important">구(세무과)에 확인하시기 바랍니다.</em><br>
 				</div>

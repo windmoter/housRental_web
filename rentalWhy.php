@@ -51,6 +51,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
     .font18 { font-size: 1.2rem !important; }
 </style>
         <h3>임대사업자란?</h3>  
+        <p class="align-left mg-t10 mg-b10" style="font-size:12px;color:#64748B;">기준: <b style="color:#1D4ED8;">2025.06.04</b> 렌트홈 ‘임대사업자란?’ 원문 반영</p>
      <div class="box-group mg-t38">
                     <div class="box">
                     <?php
@@ -91,15 +92,16 @@ include("/hosting/windmoter/html/housRental/include/header.php");
                                             <tr>
                                                 <td style="border-right:1px solid #e4e4e4">종류</td>
                                                  <td style="border-right:1px solid #e4e4e4">- 민간건설임대주택<br>- 민간매입임대주택 </td>
-                                                  <td> - 공공지원민간임대주택(10년)<br>- 장기일반민간임대주택(10년)</td>                                                                                                                                         
+                                                  <td> - 공공지원민간임대주택(10년)<br>- 장기일반민간임대주택(10년)<br><strong style="color:#1D4ED8;">- 단기민간임대주택(6년)</strong></td>                                                                                                                                         
                                             </tr>                                            
                                         </tbody>
                                     </table>
                                  </div> 
+                                 <p class="mg-t10 align-left" style="font-size:12px;line-height:1.65;color:#475569;">※ <b>단기민간임대주택(6년)</b>은 2025.06.04 시행된 유형으로, 임대의무기간이 6년입니다. (장기일반·공공지원민간임대주택은 10년)</p>
 
                                 </div>
                             </div>
-                            출처 : <a href="https://www.renthome.go.kr/webportal/cont/rgstProcssGdncView.open">렌트홈 </a>
+                            출처 : <a href="https://www.renthome.go.kr/webportal/cont/rntBizmnInfoView.open" target="_blank" rel="noopener">렌트홈 </a>
                             
 </div>       
  

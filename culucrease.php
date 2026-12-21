@@ -8,6 +8,22 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 
 <!-- content -->
 <div role="main" class="ui-content jqm-content">
+<style>
+	/* 기준금리 변동표 2026-11-26(5.25%) 최신화 */
+	body .kbank-basis { margin: -6px 0 4px !important; font-size: 12px !important; line-height: 1.55 !important; color: #475569 !important; word-break: keep-all; }
+	body #koreaBankReferances .kbank-table td:first-child { white-space: nowrap; }
+	body #koreaBankReferances button.setBankRate { min-width: 42px !important; height: 32px !important; min-height: 32px !important; margin: 0 0 0 3px !important; padding: 0 8px !important; border-radius: 8px !important; font-size: 11.5px !important; vertical-align: middle; }
+	body #koreaBankReferances .kbank-table td { vertical-align: middle; }
+	body #koreaBankReferances .kbank-table th { padding: 7px 4px !important; font-size: 11.5px !important; line-height: 1.3 !important; }
+	body #koreaBankReferances .kbank-table caption { font-size: 12px !important; padding: 4px 0 6px !important; }
+	body .kbank-rate-cell { display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: nowrap; }
+	body .kbank-rate-cell > span { white-space: nowrap; }
+	body .kbank-basis b { color: #1E3A8A; font-weight: 800; }
+	body .kbank-table td { text-align: center; }
+	body .kbank-latest td { background: #EFF6FF !important; font-weight: 800; color: #1E3A8A; }
+	body .kbank-now { display: inline-block; margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: #2563EB; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+	body .kbank-foot { margin: 8px 0 0 !important; font-size: 11.5px !important; line-height: 1.55 !important; color: #64748B !important; word-break: keep-all; }
+</style>
  
         <h3>임대료 상한 계산</h3>  
  
@@ -51,7 +67,7 @@ $(document.body).ready(function(){
 		$("#afChgRntGtn").val("");
 		$("#afMnrnt").val("");
 		$("#afYnrnt").val("");
-		$("#kBankStdRate").val(2.75);
+		$("#kBankStdRate").val(3.25);
 		$("#cNvrsCalcRt").val(2.0);
 		
 		if($("input[name=calcMode]:checked").val() == "N"){
@@ -76,7 +92,7 @@ $(document.body).ready(function(){
 		$("#afChgRntGtn").val("");
 		$("#afMnrnt").val("");
 		$("#afYnrnt").val("");
-		$("#kBankStdRate").val(2.75);
+		$("#kBankStdRate").val(3.25);
 		$("#cNvrsCalcRt").val(2.0);
 		
 		var btnSet = $("#calcMethod");
@@ -491,7 +507,7 @@ $(document.body).ready(function(){
 		var checkValue = $("input[name=calcMode]:checked").val(); //변경 라디오
 	 		$("#activateIncr").prop("checked",true); //인상률 적용
 	 //	if($("#activateIncr").is(":checked")){
-		$("#kBankStdRate").val(3.0); //기준금리
+		$("#kBankStdRate").val(3.25); //기준금리
 	}
 	
 	/***
@@ -676,7 +692,7 @@ $(document.body).ready(function(){
 			</div>
 			<div class="hr3-rate-row">
 				<label for="hrCnvRsRt">전월세 전환율</label>
-				<input type="number" id="hrCnvRsRt" name="hrCnvRsRt" step="0.01" min="0.01" max="20" inputmode="decimal" value="4.75" data-role="none">
+				<input type="number" id="hrCnvRsRt" name="hrCnvRsRt" step="0.01" min="0.01" max="20" inputmode="decimal" value="5.25" data-role="none">
 				<span>%</span>
 				<button type="button" class="hr3-calc-btn" id="hr3CalcBtn" data-role="none" onclick="fn_compare3();">5% 상한 3안 계산</button>
 			</div>
@@ -704,11 +720,11 @@ $(document.body).ready(function(){
 		</div>
         <div class="guide-text" style="font-size:11px;">
         	<span>※</span>
-			<span>환산보증금 = 임대보증금 + (월임대료 x 12) ÷ 4.75%</span>
+			<span>환산보증금 = 임대보증금 + (월임대료 x 12) ÷ 5.25%</span>
     	</div>
         <div class="guide-text" style="font-size:11px;">
         	<span>※</span>
-			<span>예시) 4.75% = (주택임대차 보호법 제 7조의2[월차임 전환 시 제한 산정률]) + (2019년 10월 16일 기준 한국은행 기준금리)</span>
+			<span>예시) 5.25% = 2%(주택임대차 보호법 제7조의2[월차임 전환 시 제한 산정률]) + 3.25%(2026년 11월 26일 한국은행 기준금리) 기준</span>
     	</div>
         <div class="guide-text" id="kBankStdDesc1" style="font-size: 11px;">
         	<span>※</span>
@@ -732,146 +748,210 @@ $(document.body).ready(function(){
 	?>
     <div id="koreaBankReferances" class="width-auto" style="padding: 25px;">
 		<p class="form-title mg-t18">최근 한국은행 기준금리 변동현황</p>
+		<p class="kbank-basis">기준일 <b>2026.12.21</b> 렌트홈 원문 확인 · 최신: 2026-11-26 기준금리 3.25% + 월차임전환시산정률 2% = <b>5.25%</b></p>
 		<div class="table-group default top mg-t10">
-			<table>
+			<table class="kbank-table">
 				<caption>한국은행 기준금리 변동현황</caption>
 				<colgroup>
+					<col>
+					<col>
 					<col>
 					<col>
 				</colgroup>
 				<thead>
 					<tr>
 						<th>변경일자</th>
-		<th>월차임전환시산정률(%)</th>
-						<th>기준금리(%)</th>
+						<th>월차임 전환<br>산정률(%)</th>
+						<th>기준<br>금리(%)</th>
+						<th>합계(%)</th>
 					</tr>
 				</thead>
-				<style>
-					button.setBankRate{
-						border-radius:6px;
-						width:89px;
-						height:27px;
-						font-size:0.9em;
-						color:#FFFFFF;
-						box-shadow:0px 0px 3px #FFFFFF;
-						background-color:#2C75B5;
-						transition:0.3s;
-						text-align:center;
-					}
-					button.setBankRate:hover{
-						background-color:#FFFFFF;
-						color:#000000;
-						box-shadow:0px 0px 3px #CCCCCC;
-					}
-				</style>
 				<tbody>
-					                    <tr>
-						<td style="text-align:center;">2026-7-16</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							2.75 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(2.75); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td> 
-					</tr>                    <tr>
-						<td style="text-align:center;">2025-5-29</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							2.50 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(2.50); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td> 
-					</tr>                    <tr>
-						<td style="text-align:center;">2024-10-11</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							3.25 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(3.25); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+					<tr class="kbank-latest">
+						<td>2026-11-26</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.25); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.25<br><span class="kbank-now">현재</span></td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2023-01-13</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							3.50 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(3.50); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+						<td>2026-08-27</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.00</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.00); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.00</td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2022-11-24</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							3.25 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(3.25); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
-					</tr>
-				<tr>
-						<td style="text-align:center;">2022-10-12</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							3.00 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(3.00); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+						<td>2026-07-16</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>2.75</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(2.75); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>4.75</td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2022-08-25</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							2.50 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(2.50); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+						<td>2025-05-29</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>2.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(2.50); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>4.50</td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2022-07-13</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							2.25 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(2.25); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+						<td>2025-02-25</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>2.75</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(2.75); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>4.75</td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2022-05-26</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							1.75 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(1.75); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
-					</tr>
-				    <tr>
-						<td style="text-align:center;">2022-04-14</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							1.50 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(1.5); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+						<td>2024-11-28</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.00</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.00); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.00</td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2022-01-14</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							1.25 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(1.25); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
-					</tr>				
-					<tr>
-						<td style="text-align:center;">2021-11-25</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							1.00 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(1.00); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
-					</tr>
-				    <tr>
-						<td style="text-align:center;">2021-08-26</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							0.75 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(0.75); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
+						<td>2024-10-11</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.25); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.25</td>
 					</tr>
 					<tr>
-						<td style="text-align:center;">2020-09-29</td>
-						<td style="text-align:center;">2</td>
-						<td style="text-align:center;">
-							0.50 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(0.50); javascript:fn_cNvrsCalcRt(2.0);">적용</button>
-						</td>
-					</tr>				
+						<td>2023-01-13</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.50); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.50</td>
+					</tr>
 					<tr>
-						<td style="text-align:center;">2020-05-28</td>
-						<td style="text-align:center;">3.5</td>
-						<td style="text-align:center;">
-							0.50 <button class="setBankRate" onclick="javascript:fn_kBankRatingSet(0.50); javascript:fn_cNvrsCalcRt(3.5);">적용</button>
-						</td>  
-					</tr> 
+						<td>2022-11-24</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.25); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.25</td>
+					</tr>
+					<tr>
+						<td>2022-10-12</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>3.00</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(3.00); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>5.00</td>
+					</tr>
+					<tr>
+						<td>2022-08-25</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>2.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(2.50); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>4.50</td>
+					</tr>
+					<tr>
+						<td>2022-07-13</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>2.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(2.25); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>4.25</td>
+					</tr>
+					<tr>
+						<td>2022-05-26</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>1.75</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.75); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>3.75</td>
+					</tr>
+					<tr>
+						<td>2022-04-14</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>1.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.50); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>3.50</td>
+					</tr>
+					<tr>
+						<td>2022-01-14</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>1.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.25); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>3.25</td>
+					</tr>
+					<tr>
+						<td>2021-11-25</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>1.00</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.00); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>3.00</td>
+					</tr>
+					<tr>
+						<td>2021-08-26</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>0.75</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(0.75); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>2.75</td>
+					</tr>
+					<tr>
+						<td>2020-09-29</td>
+						<td>2</td>
+						<td><div class="kbank-rate-cell"><span>0.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(0.50); javascript:fn_cNvrsCalcRt(2);">적용</button></div></td>
+						<td>2.50</td>
+					</tr>
+					<tr>
+						<td>2020-05-28</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>0.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(0.50); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>4.00</td>
+					</tr>
+					<tr>
+						<td>2020-03-17</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>0.75</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(0.75); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>4.25</td>
+					</tr>
+					<tr>
+						<td>2019-10-16</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>1.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.25); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>4.75</td>
+					</tr>
+					<tr>
+						<td>2019-07-18</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>1.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.50); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>5.00</td>
+					</tr>
+					<tr>
+						<td>2018-11-30</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>1.75</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.75); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>5.25</td>
+					</tr>
+					<tr>
+						<td>2017-11-30</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>1.50</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.50); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>5.00</td>
+					</tr>
+					<tr>
+						<td>2016-06-09</td>
+						<td>3.5</td>
+						<td><div class="kbank-rate-cell"><span>1.25</span><button class="setBankRate" type="button" onclick="javascript:fn_kBankRatingSet(1.25); javascript:fn_cNvrsCalcRt(3.5);">적용</button></div></td>
+						<td>4.75</td>
+					</tr>
+					<tr>
+						<td>2015-06-11</td>
+						<td>–</td>
+						<td>1.50</td>
+						<td>–</td>
+					</tr>
+					<tr>
+						<td>2015-03-12</td>
+						<td>–</td>
+						<td>1.75</td>
+						<td>–</td>
+					</tr>
+					<tr>
+						<td>2014-10-15</td>
+						<td>–</td>
+						<td>2.00</td>
+						<td>–</td>
+					</tr>
+					<tr>
+						<td>2014-08-14</td>
+						<td>–</td>
+						<td>2.25</td>
+						<td>–</td>
+					</tr>
+					<tr>
+						<td>2013-05-09</td>
+						<td>–</td>
+						<td>2.50</td>
+						<td>–</td>
+					</tr>
 				</tbody>
 			</table>
 		</div>
-    </div>
+		<p class="kbank-foot">※ 2015년 이전 행은 렌트홈 원문 표에 월차임전환시산정률이 ‘–’로 표기되어 적용 버튼을 두지 않았습니다.</p>
+	</div>
     <!-- <a href="#" title="닫기" class="pop-close"><i class="sp-ico ico-close"><em class="hide">x</em></i></a> -->
 
                             출처 : <a href="https://www.renthome.go.kr/webportal/cont/rgstProcssGdncView.open">렌트홈 </a>
@@ -889,7 +969,7 @@ include($mainRoot  ."/housRental/include/footer.php");?>
 <?php 
 include($mainRoot  ."/housRental/include/menu_search.php");?> 
 
-<script src="/housRental/js/culucrease_compare.js?v=20261220e"></script>
+<script src="/housRental/js/culucrease_compare.js?v=20261221a"></script>
                 
 </div> 
 </body>

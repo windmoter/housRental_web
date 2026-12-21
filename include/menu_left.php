@@ -22,6 +22,9 @@
                           <li data-filtertext="backbone requirejs navigation router">
                           <a href="/housRental/rentalDuty.php" data-ajax="false" >의무사항 안내  </a>
                           </li>                                            
+                          <li data-filtertext="내 지역 담당기관 검색 지자체 담당부서 세무서">
+                          <a href="/housRental/contacts.php" data-ajax="false" >내 지역 담당기관 검색</a>
+                          </li>
                       </ul>
                   </div>
               </li> 

@@ -81,6 +81,7 @@ function getAndroidData(data){
                     <p><a href="/housRental/rentalPut.php" data-ajax="false">📋 등록절차 안내</a></p>
                     <p><a href="/housRental/rentalPlus.php" data-ajax="false">🎁 등록혜택 안내</a></p>
                     <p><a href="/housRental/rentalDuty.php" data-ajax="false">⚠️ 의무사항 안내</a></p>
+                    <p><a href="/housRental/contacts.php" data-ajax="false">📍 내 지역 담당기관 검색</a></p>
                 </div>
             </div>
         </div>

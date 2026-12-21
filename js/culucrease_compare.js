@@ -33,7 +33,7 @@
     return String(Math.round(rate * 100) / 100) + '%';
   }
 
-  /* 전환율 기본값: 페이지의 한국은행 기준금리 + 월차임 전환 산정률 (없으면 5.0) */
+  /* 전환율 기본값: 페이지의 한국은행 기준금리 + 월차임 전환 산정률 (없으면 5.25) */
   function initRateInput() {
     var rateEl = el('hrCnvRsRt');
     if (!rateEl || rateEl.getAttribute('data-init') === '1') return;
@@ -42,7 +42,7 @@
     var c = toNum(el('cNvrsCalcRt') ? el('cNvrsCalcRt').value : '');
     var sum = k + c;
     if (sum > 0 && sum <= 20) rateEl.value = String(Math.round(sum * 100) / 100);
-    else rateEl.value = '5.0';
+    else rateEl.value = '5.25';
   }
 
   function buildOptions(d0, r0, rate) {
