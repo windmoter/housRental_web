@@ -206,8 +206,11 @@ body .ad-banner > * { max-width: 100%; }
    flex 가운데 정렬(.ad-banner) 안에서도 반응형 폭이 끝까지 늘어나게 한다. */
 body .ad-banner > .ad-320-50 { width: 100%; }
 body .ad-banner > .ad-320-50 > ins.adsbygoogle { width: 100%; }
-/* 채울 광고가 없어 AD_320_50 스크립트가 감싼 div를 display:none으로 숨기면 빈 카드도 접는다 */
-body .ad-banner:has(> .ad-320-50[style*="display: none"]) { display: none; }
+/* 채울 광고가 없어 AD_320_50 스크립트가 감싼 div를 display:none으로 숨기거나,
+   애드센스가 unfilled/unfill-optimized 상태로 비면 빈 카드·빈 자리도 접는다 */
+body .ad-banner:has(> .ad-320-50[style*="display: none"]),
+body .ad-banner:has(ins.adsbygoogle[data-ad-status^="unfill"]) { display: none; }
+body .ad-320-50:has(ins.adsbygoogle[data-ad-status^="unfill"]) { display: none !important; }
 
 body .card-grid {
   display: grid;
@@ -1230,23 +1233,27 @@ body #adBottom.ui-footer {
   overflow: visible !important;
 }
 
-/* jQuery Mobile 이 링크를 ui-btn(padding+고정 height, overflow hidden)으로 바꿔 글자가 잘리던 것 수정 */
-body #adBottom.ui-footer a,
+/* 하단 고정 띠배너: 내 앱 3종 순환(마법공식·노인필수·노안방지).
+   jQuery Mobile이 링크를 ui-btn으로 바꾸므로 ui-btn 클래스도 함께 초기화한다. */
+body #adBottom.ui-footer a.appb-link,
 body #adBottom.ui-footer a.ui-btn {
-  display: block !important;
-  width: 320px !important;
-  max-width: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100% !important;
+  max-width: 374px !important;
   height: 26px !important;
   min-height: 0 !important;
-  line-height: 26px !important;
+  line-height: 1 !important;
   margin: 0 auto !important;
-  padding: 0 6px !important;
+  padding: 0 4px !important;
   position: static !important;
   box-sizing: border-box !important;
   border: none !important;
-  border-radius: 5px !important;
-  background: #FF7F50 !important;
-  color: #FFFFFF !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--hr-text) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   text-align: center !important;
@@ -1255,9 +1262,48 @@ body #adBottom.ui-footer a.ui-btn {
   box-shadow: none !important;
   white-space: nowrap !important;
   overflow: hidden !important;
-  text-overflow: ellipsis !important;
   text-indent: 0 !important;
   opacity: 1 !important;
+  transition: opacity .45s ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body #adBottom.ui-footer a.appb-link.is-fading { opacity: 0 !important; }
+
+body #adBottom.ui-footer .appb-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 20px;
+  white-space: nowrap;
+}
+body #adBottom.ui-footer .appb-badge.is-magic  { background: #2563EB; }
+body #adBottom.ui-footer .appb-badge.is-silver { background: #0D9488; }
+body #adBottom.ui-footer .appb-badge.is-eye    { background: #7C3AED; }
+
+body #adBottom.ui-footer .appb-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--hr-text-2);
+}
+
+body #adBottom.ui-footer .appb-arrow {
+  flex: 0 0 auto;
+  color: var(--hr-primary-600);
+  font-size: 13px;
+  font-weight: 800;
 }
 
 /* ---------- 반응형 (좁은 화면 보정) ---------- */

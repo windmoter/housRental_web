@@ -15,21 +15,45 @@
         }
 </style>
         <div data-role="footer" id="adBottom" data-position="fixed" data-tap-toggle="false" class="jqm-footer">
-<a href="https://now24.tistory.com/92" target="_blank" 
-  style="display:inline-block; width:320px; height:20px; background:#FF7F50; color:#fff; font-weight:bold; 
-         font-size:14px; line-height:20px; text-align:center; text-decoration:none; border-radius:3px; white-space:nowrap;">
- 빗썸 친구가입 7만원  |  
-  <span style="color:#FFFF00; font-weight:900; text-shadow: 0 0 5px #FFF, 0 0 10px #FFD700; animation: sparkle 1.5s infinite;">
-    4인 가족 37만원
-  </span> 이벤트
+<!-- 내 앱 3종 순환 띠배너: 4.5초마다 페이드 전환, 탭하면 Play 스토어를 새 창으로 연다 -->
+<a id="adBottomLink" class="appb-link" href="https://play.google.com/store/apps/details?id=web.stock.com.stock&amp;hl=ko" target="_blank" rel="noopener noreferrer" data-ajax="false" aria-label="마법공식 - 저평가 우량주 매일 아침 무료 체크 (Google Play 스토어)">
+  <span class="appb-badge is-magic" id="adBottomBadge">마법공식</span>
+  <span class="appb-text" id="adBottomText">저평가 우량주 매일 아침 무료 체크</span>
+  <span class="appb-arrow" aria-hidden="true">→</span>
 </a>
-
-<style>
-@keyframes sparkle {
-  0%, 100% { text-shadow: 0 0 5px #FFF, 0 0 10px #FFD700; }
-  50% { text-shadow: 0 0 10px #FFF, 0 0 20px #FFA500; }
-}
-</style>
+<script>
+(function () {
+  var APPS = [
+    { name: '마법공식', msg: '저평가 우량주 매일 아침 무료 체크', url: 'https://play.google.com/store/apps/details?id=web.stock.com.stock&hl=ko', tone: 'magic' },
+    { name: '노인필수', msg: '부모님 폰, 앱 설치 없이 웹 원격지원', url: 'https://play.google.com/store/apps/details?id=kr.pe.cronya.silver&hl=ko', tone: 'silver' },
+    { name: '노안방지', msg: '하루 3분 눈 피로 푸는 습관', url: 'https://play.google.com/store/apps/details?id=kr.pe.cronya.twa&hl=ko', tone: 'eye' }
+  ];
+  var link = document.getElementById('adBottomLink');
+  var badge = document.getElementById('adBottomBadge');
+  var text = document.getElementById('adBottomText');
+  if (!link || !badge || !text) { return; }
+  var idx = 0, FADE = 450, EVERY = 4500;
+  function paint(i) {
+    var a = APPS[i];
+    link.setAttribute('href', a.url);
+    link.setAttribute('aria-label', a.name + ' - ' + a.msg + ' (Google Play 스토어)');
+    badge.textContent = a.name;
+    badge.className = 'appb-badge is-' + a.tone;
+    text.textContent = a.msg;
+  }
+  paint(0);
+  if (window.setInterval) {
+    window.setInterval(function () {
+      link.classList.add('is-fading');
+      window.setTimeout(function () {
+        idx = (idx + 1) % APPS.length;
+        paint(idx);
+        link.classList.remove('is-fading');
+      }, FADE);
+    }, EVERY);
+  }
+})();
+</script>
         </div>
  <!--광고를 보여줄 영역 -->
 <!-- 광고 스크립트 설정 영역 --> 
