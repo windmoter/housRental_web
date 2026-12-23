@@ -57,11 +57,12 @@ function getAndroidData(data){
                 </h3>
                 <div data-role="popup" id="popupCloseRight2" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 임대 계산기</strong><br>임대 수익률, 임대료 상한, 임대보증금 보증 수수료를 계산해 보세요.</p>
+                    <p><strong>※ 임대 계산기</strong><br>임대 수익률, 임대료 상한, 전월세 전환율, 임대보증금 보증 수수료를 계산해 보세요.</p>
                 </div>
                 <div class="card-links">
                     <p><a href="/housRental/revenue.php" data-ajax="false">💰 임대 수익률</a></p>
                     <p><a href="/housRental/culucrease.php" data-ajax="false">📈 임대료 상한 계산기</a></p>
+                    <p><a href="/housRental/conversion_calc.php" data-ajax="false">🔁 전월세 전환율 역산 계산기</a></p>
                     <p><a href="/housRental/insurance_fee.php" data-ajax="false">🛡️ 임대보증금 보증 수수료 계산기</a></p>
                 </div>
             </div>

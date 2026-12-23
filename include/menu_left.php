@@ -44,6 +44,10 @@
                           <a href="/housRental/culucrease.php" data-ajax="false">
                            임대료 상한 계산기
                           </a></li>    
+                          <li data-filtertext="전월세 전환율 역산 계산기 보증금 월세">
+                          <a href="/housRental/conversion_calc.php" data-ajax="false">
+                           전월세 전환율 역산 계산기
+                          </a></li>    
                           <li data-filtertext="backbone requirejs navigation router">
                           <a href="/housRental/insurance_fee.php" data-ajax="false" >
                            임대보증금 보증 수수료 계산기
