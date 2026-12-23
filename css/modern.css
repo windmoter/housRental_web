@@ -187,13 +187,12 @@ body .ad-banner {
   border-radius: 0;
   box-shadow: none;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
-/* 실제 광고가 렌더링된 경우에만 카드 형태로 표시 */
+/* 실제 광고가 렌더링된 경우에만 카드 형태로 표시 (슬림: 50px 배너 + 얇은 여백) */
 body .ad-banner:has(> *) {
-  margin: 2px 0 8px;
-  padding: 4px 6px;
+  margin: 6px auto 10px;
+  padding: 3px 6px;
   background: var(--hr-card);
   border: 1px solid var(--hr-border);
   border-radius: var(--hr-radius-sm);
@@ -202,10 +201,10 @@ body .ad-banner:has(> *) {
 
 body .ad-banner > * { max-width: 100%; }
 
-/* 애드센스(AD_320_50)는 빈 <ins>의 폭을 재어 0보다 커야 push하므로,
-   flex 가운데 정렬(.ad-banner) 안에서도 반응형 폭이 끝까지 늘어나게 한다. */
+/* 상단 고정 띠배너(ad_banner_320x50.php) — 반응형이 아니라 ins에 320×50 고정 크기를
+   직접 지정해 요청한다. 컨테이너는 가운데 정렬만 맞춘다. */
 body .ad-banner > .ad-320-50 { width: 100%; }
-body .ad-banner > .ad-320-50 > ins.adsbygoogle { width: 100%; }
+body .ad-banner > .ad-320-50 > ins.adsbygoogle { max-width: 100%; }
 /* 채울 광고가 없어 AD_320_50 스크립트가 감싼 div를 display:none으로 숨기거나,
    애드센스가 unfilled/unfill-optimized 상태로 비면 빈 카드·빈 자리도 접는다 */
 body .ad-banner:has(> .ad-320-50[style*="display: none"]),

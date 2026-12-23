@@ -130,7 +130,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
         <a class="cv-next" href="/housRental/culucrease.php" data-ajax="false" data-role="none">임대료 5% 상한 계산기도 이어서 확인하기 →</a>
 
         <div class="ad-banner">
-            <?php include($mainRoot . "/stock/include/AD_320_50.php"); ?>
+            <?php include($mainRoot . "/housRental/include/ad_banner_320x50.php"); ?>
         </div>
 
         <p class="cv-src">※ 계산식: 월세 증감액 = (보증금 증감액 × 전환율) ÷ 12, 10원 단위 반올림. 실제 계약 시에는 임대인·임차인 합의와 「주택임대차보호법」 제7조의2(월차임 전환 시 산정률)를 확인하세요.</p>

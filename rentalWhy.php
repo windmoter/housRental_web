@@ -55,7 +55,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
      <div class="box-group mg-t38">
                     <div class="box">
                     <?php
-	include($mainRoot  ."/stock/include/AD_320_50.php");  	
+	include($mainRoot  ."/housRental/include/ad_banner_320x50.php");  	
 	?>   
                         <div class="inr">  
                                 <ul class="list-normal type2 mg-t10 font14">

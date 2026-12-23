@@ -61,7 +61,7 @@ function copy_to_clipboard() {
      <tr>
       <td height="110" valign="bottom" style="background-image:url('/img/baLodding/goldPay.jpg'); top:-110px;width:310px;height:110px;" ><!-- style="background-image:url('../img/baLodding/goldPay.jpg');padding:5px;top:-100px;width:310px;height:100px;" -->
         <?php   	//애드센스 광고 
-include($mainRoot  ."/stock/include/AD_320_50.php");?> 
+include($mainRoot  ."/housRental/include/ad_banner_320x50.php");?> 
       </td>
      </tr>     
      <tr>

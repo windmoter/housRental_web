@@ -38,7 +38,7 @@ function getAndroidData(data){
     <div class="ui-content jqm-content dashboard-container">
         
         <div class="ad-banner">
-             <?php include($mainRoot  ."/stock/include/AD_320_50.php");?>            
+             <?php include($mainRoot  ."/housRental/include/ad_banner_320x50.php");?>            
         </div>
 
         <!-- 과태료 D-Day 보드 슬림 요약: 저장 전에는 안내 1줄, 저장 후에는 가장 임박한 일정 1건 + 등록 물건 수 (js/dday.js가 갱신) -->
