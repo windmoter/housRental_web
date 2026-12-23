@@ -68,20 +68,12 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
         <script src="https://demos.jquerymobile.com/1.4.5/_assets/js/index.js"></script>
         <script src="https://demos.jquerymobile.com/1.4.5/js/jquery.mobile-1.4.5.min.js"></script>      
          
-<script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-2281115817010682",
-    enable_page_level_ads: true
-  }); 
-</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2281115817010682"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <div data-role="page" class="jqm-demos" data-quicklinks="true"> 
 <script> 
-//광고  hash 에서 삭제 
- $( ".jqm-demos.ui-page.ui-page-theme-a.ui-page-footer-fixed" ).find( "ins" ).remove() ;
  
  
  

@@ -86,10 +86,6 @@ function getAndroidData(data){
             </div>
         </div>
 
-        <div class="ad-banner">
-            <?php include( $mainRoot  ."/stock/include/AD_320_100.php");?>
-        </div>
-
         <div class="card-grid">
             <!-- Notification Card -->
             <div class="dashboard-card">

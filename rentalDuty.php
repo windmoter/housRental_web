@@ -206,7 +206,7 @@ function duty_h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
         <h3>임대사업자 의무·과태료</h3>
 
         <div class="ad-banner">
-            <?php include($mainRoot . "/stock/include/AD_320_100.php"); ?>
+            <?php include($mainRoot . "/stock/include/AD_320_50.php"); ?>
         </div>
 
         <div class="duty-head-line">
