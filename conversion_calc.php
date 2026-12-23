@@ -158,7 +158,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
     function parseRate() {
         var s = String(elRate.value == null ? '' : elRate.value).replace(/[^0-9.]/g, '');
         var m = s.match(/^\d*(\.\d*)?$/);
-        s = m ? s[0] : '';
+        s = m ? m[0] : '';
         var n = Number(s);
         return (s === '' || s === '.') ? NaN : (isNaN(n) ? NaN : n);
     }
