@@ -46,16 +46,56 @@ $updateViewDay =date( "Y-m-d", strtotime( $updateDay ) );
          <meta http-equiv="content-type" content="text/html; charset=UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="naver-site-verification" content="5b2aef2d1ca41fd28a5b624046cbb2d2cf4b8c03"/>
-        <title>임대사업자</title>
+        <title>임대사업자 - 5% 임대료 인상 계산기·과태료·법정서식·FAQ</title>
         
-        <meta name="description" content="임대사업자">
+        <meta name="description" content="주택임대사업자·일반임대사업자를 위한 임대료 5% 인상 상한 계산기, 전월세 전환율·임대 수익률·보증보험 수수료 계산, 과태료 D-Day 보드, 렌트홈 법정서식·자주 묻는 질문(FAQ) 검색, 지역 담당기관 안내까지 한 곳에서.">
+        <meta name="keywords" content="임대사업자, 주택임대사업자, 일반임대사업자, 임대료 5% 인상, 임대료 인상 계산기, 전월세 전환율, 임대 수익률, 보증보험 수수료, 과태료, 렌트홈 법정서식">
         <meta name="robots" content="index,follow">
         <meta property="og:type" content="website">
-		<meta property="og:title" content="임대사업자">
-		<meta property="og:description" content="임대사업자, 주택임대사업자, 일반임대사업자">
-		<meta property="og:image" content="<?php echo $hostUrl ?>/housRental/img/appLogo2.png">
+        <meta property="og:site_name" content="임대사업자">
+        <meta property="og:locale" content="ko_KR">
+		<meta property="og:title" content="임대사업자 - 5% 임대료 인상 계산기·과태료·법정서식·FAQ">
+		<meta property="og:description" content="주택임대사업자·일반임대사업자를 위한 임대료 5% 인상 상한 계산기, 전월세 전환율·임대 수익률·보증보험 수수료 계산, 과태료 D-Day 보드, 렌트홈 법정서식·자주 묻는 질문(FAQ) 검색, 지역 담당기관 안내까지 한 곳에서.">
+		<meta property="og:image" content="<?php echo $hostUrl ?>/housRental/img/og_image.png">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="1024">
+		<meta property="og:image:height" content="500">
+		<meta property="og:image:alt" content="임대사업자 - 수익률·임대료 상한·보증보험 계산기">
 		<meta property="og:url" content="<?php echo $hostUrl ?>/housRental/main.php">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="임대사업자 - 5% 임대료 인상 계산기·과태료·법정서식·FAQ">
+        <meta name="twitter:description" content="임대료 5% 인상 상한·전월세 전환율·수익률·보증보험 수수료 계산, 과태료 D-Day, 렌트홈 법정서식·FAQ 검색까지 한 곳에서.">
+        <meta name="twitter:image" content="<?php echo $hostUrl ?>/housRental/img/og_image.png">
         <link rel="canonical" href="<?php echo $hostUrl ?>/housRental/main.php">
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "임대사업자 - 5% 임대료 인상 계산기·과태료·법정서식·FAQ",
+          "url": "<?php echo $hostUrl ?>/housRental/main.php",
+          "image": "<?php echo $hostUrl ?>/housRental/img/og_image.png",
+          "description": "주택임대사업자·일반임대사업자를 위한 임대료 5% 인상 상한 계산기, 전월세 전환율·임대 수익률·보증보험 수수료 계산, 과태료 D-Day 보드, 렌트홈 법정서식·자주 묻는 질문(FAQ) 검색, 지역 담당기관 안내까지 한 곳에서.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Android, Web",
+          "inLanguage": "ko",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+          },
+          "sameAs": [
+            "https://play.google.com/store/apps/details?id=web.stock.com.housRental"
+          ],
+          "downloadUrl": "https://play.google.com/store/apps/details?id=web.stock.com.housRental",
+          "featureList": [
+            "임대료 5% 인상 상한 계산기",
+            "전월세 전환율 역산·임대 수익률·임대보증금 보증 수수료 계산기",
+            "과태료 D-Day 보드(계약·변경신고·보증보험 만료일)",
+            "렌트홈 법정서식 검색과 자주 묻는 질문(FAQ) 검색",
+            "내 지역 담당기관 검색"
+          ]
+        }
+        </script>
         
         
 		<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
