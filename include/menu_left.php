@@ -25,6 +25,12 @@
                           <li data-filtertext="내 지역 담당기관 검색 지자체 담당부서 세무서">
                           <a href="/housRental/contacts.php" data-ajax="false" >내 지역 담당기관 검색</a>
                           </li>
+                          <li data-filtertext="법정서식 렌트홈 서식 등록 변경 계약신고 말소 양도 보증보험">
+                          <a href="/housRental/forms.php" data-ajax="false" >법정서식 검색</a>
+                          </li>
+                          <li data-filtertext="자주 묻는 질문 FAQ 렌트홈">
+                          <a href="/housRental/faq.php" data-ajax="false" >자주 묻는 질문(FAQ)</a>
+                          </li>
                       </ul>
                   </div>
               </li> 

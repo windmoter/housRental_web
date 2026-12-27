@@ -75,7 +75,7 @@ function getAndroidData(data){
                 </h3>
                 <div data-role="popup" id="popupCloseRight3" class="ui-content" style="max-width:380px">
                     <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
-                    <p><strong>※ 임대사업자란?</strong><br>임대사업자 등록 자격·절차·혜택·의무사항을 안내합니다.</p>
+                    <p><strong>※ 임대사업자란?</strong><br>임대사업자 등록 자격·절차·혜택·의무사항과 렌트홈 법정서식·FAQ를 안내합니다.</p>
                 </div>
                 <div class="card-links">
                     <p><a href="/housRental/rentalWhy.php" data-ajax="false">❓ 임대사업자란?</a></p>
@@ -83,6 +83,8 @@ function getAndroidData(data){
                     <p><a href="/housRental/rentalPlus.php" data-ajax="false">🎁 등록혜택 안내</a></p>
                     <p><a href="/housRental/rentalDuty.php" data-ajax="false">⚠️ 의무사항 안내</a></p>
                     <p><a href="/housRental/contacts.php" data-ajax="false">📍 내 지역 담당기관 검색</a></p>
+                    <p><a href="/housRental/forms.php" data-ajax="false">📄 법정서식 검색</a></p>
+                    <p><a href="/housRental/faq.php" data-ajax="false">💬 자주 묻는 질문(FAQ)</a></p>
                 </div>
             </div>
         </div>
