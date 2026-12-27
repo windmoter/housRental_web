@@ -356,7 +356,7 @@ $fm_today = "2026.12.27";
 
         <div class="fm-tools">
             <div class="fm-search-wrap">
-                <input type="search" id="fmSearch" data-role="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="서식명·상황 검색 (예: 등록, 변경, 계약신고, 말소, 양도, 보증)" aria-label="법정서식 검색">
+                <input type="search" id="fmSearch" data-role="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="서식명·상황 검색 (예: 등록, 계약신고, 말소)" aria-label="법정서식 검색">
                 <button type="button" class="fm-search-clear" id="fmClear" data-role="none" aria-label="검색어 지우기" hidden>×</button>
             </div>
 
@@ -455,10 +455,10 @@ $fm_today = "2026.12.27";
             else { c.setAttribute('hidden', 'hidden'); }
         });
         var scope = state.cat === 'all' ? '전체' : catLabel(state.cat);
-        if (tokens.length) {
-            elCount.innerHTML = scope + ' · 검색 결과 <b>' + shown + '</b>건 / 전체 ' + TOTAL + '건';
+        if (tokens.length || state.cat !== 'all') {
+            elCount.innerHTML = scope + (tokens.length ? ' · 검색 결과 ' : ' ') + '<b>' + shown + '</b>건 / 전체 ' + TOTAL + '건';
         } else {
-            elCount.innerHTML = scope + ' <b>' + shown + '</b>건 표시 중 / 전체 ' + TOTAL + '건';
+            elCount.innerHTML = '전체 <b>' + TOTAL + '</b>건 표시 중';
         }
         if (shown === 0) { elEmpty.removeAttribute('hidden'); }
         else { elEmpty.setAttribute('hidden', 'hidden'); }

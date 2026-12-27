@@ -123,7 +123,7 @@ $fq_today = "2026.12.27";
 
         <div class="fq-tools">
             <div class="fq-search-wrap">
-                <input type="search" id="fqSearch" data-role="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="질문·답변 키워드 검색 (예: 5%, 의무기간, 계약신고, 말소, 보증)" aria-label="자주 묻는 질문 검색">
+                <input type="search" id="fqSearch" data-role="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="질문·답변 검색 (예: 5%, 의무기간, 말소)" aria-label="자주 묻는 질문 검색">
                 <button type="button" class="fq-search-clear" id="fqClear" data-role="none" aria-label="검색어 지우기" hidden>×</button>
             </div>
 
