@@ -714,6 +714,9 @@ $(document.body).ready(function(){
 			</div>
 		</div>
 
+		<!-- 본문 중간 반응형 애드센스 -->
+		<?php include __DIR__ . '/include/ad_body_mid.php'; ?>
+
 		<div class="guide-text" style="font-size:11px;">
         	<span>※</span>
             <span>임대료 인상률 = (변경후 환산보증금 - 변경전 환산보증금) ÷ 변경전 환산보증금 x 100</span>

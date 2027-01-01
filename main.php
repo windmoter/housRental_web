@@ -89,6 +89,9 @@ function getAndroidData(data){
             </div>
         </div>
 
+        <!-- 본문 중간 반응형 애드센스 -->
+        <?php include __DIR__ . '/include/ad_body_mid.php'; ?>
+
         <div class="card-grid">
             <!-- Notification Card -->
             <div class="dashboard-card">

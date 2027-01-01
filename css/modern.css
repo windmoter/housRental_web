@@ -211,6 +211,33 @@ body .ad-banner:has(> .ad-320-50[style*="display: none"]),
 body .ad-banner:has(ins.adsbygoogle[data-ad-status^="unfill"]) { display: none; }
 body .ad-320-50:has(ins.adsbygoogle[data-ad-status^="unfill"]) { display: none !important; }
 
+/* 본문 중간 반응형 애드센스(include/ad_body_mid.php) — 상단 띠배너(.ad-320-50)와 별개 래퍼.
+   채워지기 전에는 여백 없이 0 높이, filled 이면 카드 형태로 보여 주고,
+   unfill*(unfilled/unfill-optimized)면 래퍼째 접어 빈 공간을 남기지 않는다 */
+body .ad-body-mid {
+  clear: both;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+body .ad-body-mid > ins.adsbygoogle { display: block; width: 100%; max-width: 100%; }
+body .ad-body-mid.is-filled,
+body .ad-body-mid:has(ins.adsbygoogle[data-ad-status="filled"]) {
+  margin: 16px 0;
+  padding: 8px;
+  background: var(--hr-card);
+  border: 1px solid var(--hr-border);
+  border-radius: var(--hr-radius-sm);
+  box-shadow: var(--hr-shadow-sm);
+}
+body .ad-body-mid.is-hidden,
+body .ad-body-mid:has(ins.adsbygoogle[data-ad-status^="unfill"]) {
+  display: none !important;
+  margin: 0;
+  padding: 0;
+}
+
 body .card-grid {
   display: grid;
   grid-template-columns: 1fr;
