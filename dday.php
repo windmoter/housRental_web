@@ -8,7 +8,7 @@ include("/hosting/windmoter/html/housRental/include/header.php");
 <!-- content -->
 <div role="main" class="ui-content jqm-content" id="ddayApp">
 
-	<h3>🚨 내 물건 과태료 D-Day 보드</h3>
+	<h3>내 물건 과태료 D-Day 보드</h3>
 
 	<div class="dday-intro">
 		<p>물건 별명과 <b>계약 만료일</b>만 넣어 두면 <b>재계약 협의</b>·<b>임대차 변경신고</b>·<b>보증보험 갱신</b>·<b>2월 현황신고</b> 기한을 자동으로 세어 드립니다.</p>

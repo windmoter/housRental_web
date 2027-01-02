@@ -266,7 +266,7 @@
       '<section class="dday-global">' +
         '<header class="dday-prop-head">' +
           '<div class="dday-prop-title">' +
-            '<h4>📅 2월 현황신고 · 전체 물건 공통</h4>' +
+            '<h4>2월 현황신고 · 전체 물건 공통</h4>' +
             '<p class="dday-prop-meta">매년 2월 10일 기준 · 가장 가까운 ' + koDate(t.target) + '</p>' +
           '</div>' +
         '</header>' +
@@ -322,7 +322,7 @@
     $('ddInsuranceDate').value = p.insuranceDate || '';
     $('ddDeposit').value = commaFromDigits(p.deposit);
     $('ddRent').value = commaFromDigits(p.rent);
-    var title = $('ddayFormTitle'); if (title) title.textContent = '✏️ 물건 수정 — ' + p.name;
+    var title = $('ddayFormTitle'); if (title) title.textContent = '물건 수정 — ' + p.name;
     var btn = $('ddaySubmitBtn'); if (btn) btn.textContent = '수정 저장';
     var cancel = $('ddayCancelBtn'); if (cancel) cancel.hidden = false;
     showFormError('');
@@ -545,12 +545,16 @@
     }
   }
 
-  /* ---------- main.php 슬림 요약 위젯 ---------- */
+  /* ---------- main.php 요약 위젯 ----------
+     저장된 물건이 없으면 감춰 두고(알리미 카드와 중복 방지),
+     저장된 물건이 있으면 가장 임박한 일정 1건과 등록 건수만 보여 준다. */
   function initMini() {
     var text = $('ddayMiniText');
     if (!text) return;
+    var box = $('ddayMini');
     var st = loadState();
-    if (!st.properties.length) return;   /* 저장 전: main.php 기본 문구 유지 */
+    if (!st.properties.length) { if (box) box.hidden = true; return; }
+    if (box) box.hidden = false;
 
     var today = todayMid();
     var items = [];
@@ -562,7 +566,7 @@
 
     var html;
     if (!items.length) {
-      html = '🚨 내 물건 과태료 D-Day 보드 — <b>등록 ' + st.properties.length + '건</b> · 예정된 일정 없음 →';
+      html = '<b>등록 ' + st.properties.length + '건</b> · 예정된 일정 없음';
     } else {
       items.sort(function (a, b) {
         var au = a.days >= 0, bu = b.days >= 0;
@@ -572,9 +576,9 @@
         return b.days - a.days;   /* 둘 다 지난 일정이면 최근 지난 것부터 */
       });
       var t = items[0];
-      html = '🚨 <b class="dday-mini-badge lv-' + levelOf(t.days) + '">' + esc(dayText(t.days)) + '</b> ' +
+      html = '<b class="dday-mini-badge lv-' + levelOf(t.days) + '">' + esc(dayText(t.days)) + '</b> ' +
         esc(t.label) + ' · ' + esc(t.propName) +
-        ' <span class="dday-mini-count">· 등록 ' + st.properties.length + '건</span> →';
+        ' <span class="dday-mini-count">· 등록 ' + st.properties.length + '건</span>';
     }
     text.innerHTML = html;
   }

@@ -61,7 +61,7 @@ body .ui-content.jqm-content {
 }
 
 body .ui-content.dashboard-container {
-  padding: 8px 12px 92px !important;
+  padding: 10px 14px 92px !important;
   background: var(--hr-bg) !important;
 }
 
@@ -74,8 +74,8 @@ body .ui-content img {
 body .ui-header.jqm-header {
   background: #FFFFFF !important;
   border: none !important;
-  border-bottom: 1px solid var(--hr-border) !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, .06) !important;
+  border-bottom: 1px solid #E3E8F0 !important;
+  box-shadow: none !important;
   padding: 5px 54px 4px !important;
   min-height: 54px !important;
   box-sizing: border-box !important;
@@ -157,16 +157,17 @@ body .ui-header.jqm-header .ui-btn:after {
   color: var(--hr-primary) !important;
 }
 
-/* ---------- 제목(h3) ---------- */
+/* ---------- 페이지 제목(h3) ----------
+   2027-01-02: 굵은 파랑·큰 글자를 줄여 남색 제목 + 얇은 회색 구분선으로 정리(계산기 등 하위 페이지 공통) */
 body .ui-content h3 {
-  color: var(--hr-primary) !important;
-  font-size: 1.28rem !important;
-  font-weight: 800 !important;
-  letter-spacing: -.02em;
-  margin: 8px 0 14px !important;
-  padding: 0 0 10px !important;
+  color: #1B2F55 !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em;
+  margin: 8px 0 12px !important;
+  padding: 0 0 9px !important;
   border: none !important;
-  border-bottom: 2px solid var(--hr-primary-100) !important;
+  border-bottom: 1px solid #DCE3ED !important;
   text-shadow: none !important;
 }
 
@@ -238,11 +239,14 @@ body .ad-body-mid:has(ins.adsbygoogle[data-ad-status^="unfill"]) {
   padding: 0;
 }
 
+/* 2027-01-02 프로페셔널 리뉴얼 (main.php 대시보드 전용 클래스)
+   - 흰 카드 + 얇은 회색 테두리, 짙은 남색은 제목·아이콘에만 절제해서 사용
+   - 이모지 대신 1색 얇은 선 아이콘(SVG, currentColor) / 링크는 상자 대신 구분선 목록 */
 body .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
-  margin: 0 0 8px;
+  gap: 12px;
+  margin: 0 0 12px;
 }
 
 @media (min-width: 720px) {
@@ -251,11 +255,12 @@ body .card-grid {
 
 body .dashboard-card {
   background: var(--hr-card);
-  border: 1px solid var(--hr-border);
-  border-radius: 14px;
-  padding: 10px 12px;
-  box-shadow: var(--hr-shadow);
+  border: 1px solid #E3E8F0;
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
   margin: 0;
+  box-sizing: border-box;
 }
 
 body .dashboard-card h3 {
@@ -263,38 +268,70 @@ body .dashboard-card h3 {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin: 0 0 6px !important;
-  padding: 0 0 6px !important;
-  font-size: 1.02rem !important;
-  font-weight: 800 !important;
-  color: var(--hr-primary) !important;
-  border-bottom: 1px solid var(--hr-border) !important;
+  margin: 0 !important;
+  padding: 0 0 10px !important;
+  font-size: .95rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.01em;
+  color: #1C2F55 !important;
+  border-bottom: 1px solid #E8EDF4 !important;
 }
 
 body .dashboard-card h3 > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  min-width: 0;
 }
 
-body .dashboard-card h3 img {
-  width: 20px !important;
-  height: 20px !important;
-  object-fit: contain;
+/* 카드 제목 앞 얇은 선 아이콘 */
+body .dashboard-card h3 .dc-ico {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--hr-primary);
+}
+
+/* 예전 NEW 배지 이미지가 남아 있는 캐시 HTML 방어용 */
+body .dashboard-card h3 img { display: none !important; }
+
+/* 카드 제목 아래 한 줄 설명 */
+body .dashboard-card .dc-desc {
+  margin: 8px 0 0 !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #7A879B;
+  letter-spacing: -.005em;
+  word-break: keep-all;
+}
+
+/* 카드 맨 아래 근거·안내 한 줄 */
+body .dashboard-card .dc-note {
+  margin: 8px 0 0 !important;
+  padding: 9px 0 2px !important;
+  border-top: 1px solid #EEF1F6;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #8794A8;
+  letter-spacing: -.005em;
+  word-break: keep-all;
 }
 
 /* 카드 안 정보(i) 버튼 */
 body .dashboard-card h3 a.ui-btn {
   position: relative;
-  flex: 0 0 28px;
-  width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
+  flex: 0 0 24px;
+  width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
   padding: 0 !important;
   margin: 0 !important;
-  border: none !important;
+  border: 1px solid #D9E0EA !important;
   border-radius: 50% !important;
-  background: var(--hr-primary-50) !important;
+  background: transparent !important;
   box-shadow: none !important;
   text-shadow: none !important;
   font-size: 0 !important;
@@ -315,19 +352,20 @@ body .dashboard-card h3 a.ui-btn:after {
   background: none !important;
   background-image: none !important;
   font-family: Georgia, "Times New Roman", serif !important;
-  font-size: 15px !important;
-  font-weight: 800;
+  font-size: 13px !important;
+  font-weight: 700;
   font-style: italic;
   line-height: 1 !important;
   text-indent: 0 !important;
   overflow: visible !important;
-  color: var(--hr-primary) !important;
+  color: #6B7C95 !important;
 }
 
 body .card-links {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
+  margin: 4px 0 0;
 }
 
 body .card-links p { margin: 0 !important; }
@@ -335,35 +373,56 @@ body .card-links p { margin: 0 !important; }
 body .card-links a {
   display: flex !important;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  min-height: 44px;
-  padding: 7px 10px 7px 12px !important;
-  background: #F8FAFC !important;
-  border: 1px solid var(--hr-border) !important;
-  border-radius: 10px !important;
-  color: var(--hr-text) !important;
-  font-size: .93rem !important;
-  font-weight: 700 !important;
-  line-height: 1.3;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #EAEEF4 !important;
+  border-radius: 0 !important;
+  color: #1F2A3D !important;
+  font-size: .94rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35;
   text-decoration: none !important;
+  text-shadow: none !important;
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
+
+body .card-links p:last-child a { border-bottom: none !important; }
+
+/* 링크 앞 1색 선 아이콘 */
+body .card-links a .cl-ico {
+  flex: 0 0 20px;
+  width: 20px !important;
+  height: 20px !important;
+  color: #6F8199;
+}
+
+body .card-links a span {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 body .card-links a:after {
   content: "›";
   flex: 0 0 auto;
-  color: #94A3B8;
-  font-size: 1.25rem;
+  margin-left: auto;
+  color: #B7C2D0;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1;
 }
 
 body .card-links a:active {
-  background: var(--hr-primary-50) !important;
-  border-color: #BFDBFE !important;
+  background: #F3F6FB !important;
+  border-bottom-color: transparent !important;
+  border-radius: 8px !important;
 }
+
+body .card-links a:active .cl-ico { color: var(--hr-primary); }
 
 /* 카드 안 팝업 */
 body .ui-popup-container .ui-popup {
@@ -2104,30 +2163,43 @@ body .dday-backup-desc {
 body .dday-backup input[type="file"],
 body #ddayRestoreFile[hidden] { display: none !important; }
 
-/* main.php 슬림 요약 위젯 */
-body .dday-mini { margin: 0 0 8px; }
+/* main.php 다음 기한 요약 위젯 — 저장된 물건이 있을 때만 js/dday.js가 보여 준다(저장 전 hidden).
+   2027-01-02: 빨간 경고 띠 대신 흰 카드 + 남색 왼쪽 선으로 낮추고, 알리미 카드와 문구가 겹치지 않게 함 */
+body .dday-mini { margin: 0 0 12px; }
+body .dday-mini[hidden] { display: none !important; }
 
 body .dday-mini a {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 42px;
-  padding: 7px 12px !important;
-  background: #FFF7F5 !important;
-  border: 1px solid #FECACA !important;
-  border-left: 4px solid #EF4444 !important;
-  border-radius: 12px !important;
-  color: var(--hr-text) !important;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E3E8F0 !important;
+  border-left: 3px solid var(--hr-primary) !important;
+  border-radius: 10px !important;
+  color: #1F2A3D !important;
   font-size: 13px !important;
-  font-weight: 700 !important;
-  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
   text-decoration: none !important;
   text-shadow: none !important;
-  box-shadow: var(--hr-shadow-sm);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body .dday-mini a:active { background: #FEE2E2 !important; }
+body .dday-mini a:after {
+  content: "›";
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #B7C2D0;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+body .dday-mini a:active { background: #F3F6FB !important; }
 
 body .dday-mini-text {
   flex: 1 1 auto;
@@ -2135,27 +2207,27 @@ body .dday-mini-text {
   word-break: keep-all;
 }
 
-body .dday-mini-text b { font-weight: 800; }
+body .dday-mini-text b { font-weight: 700; }
 
 body .dday-mini-badge {
   display: inline-block;
   margin-right: 2px;
   padding: 1px 6px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.45;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
-body .dday-mini-badge.lv-red { background: #FEE2E2; color: #B91C1C; }
-body .dday-mini-badge.lv-orange { background: #FFEDD5; color: #C2410C; }
-body .dday-mini-badge.lv-blue { background: #DBEAFE; color: #1D4ED8; }
+body .dday-mini-badge.lv-red { background: #FDECEC; color: #B42318; }
+body .dday-mini-badge.lv-orange { background: #FEF1E4; color: #B54708; }
+body .dday-mini-badge.lv-blue { background: #EDF2FB; color: #1B2F55; }
 
 body .dday-mini-count {
   color: var(--hr-muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 360px) {
